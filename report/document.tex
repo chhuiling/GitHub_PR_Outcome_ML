@@ -1,0 +1,128 @@
+\documentclass[11pt]{report}
+\usepackage{upennstyle} 
+
+%-------------------------------------------
+% Citation and bibliography commands.
+\usepackage[nonamebreak,round]{natbib}
+\bibliographystyle{plainnat}
+
+% Load resources
+%-------------------------------------------
+\input{resources/abbreviations.tex}
+\input{resources/abstract.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% VARIABLES %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% TITLE PAGE
+%-------------------------------------------
+\title{GitHub Actions: \\PR Outcomes Classification}
+\author{Alejandro Reoyo, Huiling Chen, Oscar Jia}
+\date{18 December 2026, 11:59 PM}
+\module{Big Data Analytics}
+\dept{BSc (Hons) in Computing (Data Analytics and Big Data)}
+\institution{Dublin Business School}
+\principaladvisor{Tsdvisor name}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% START DOC %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\maketitle
+\setcounter{page}{2}
+
+%%%% ABSTRACT PAGES
+%-------------------------------------------
+\makeabstract
+
+%%%% TABLE OF CONTENTS
+%-------------------------------------------
+\tableofcontents
+
+%%%% LIST OF ABBREVIATIONS
+%-------------------------------------------
+\makelistofabbreviations
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% MAIN TEXT %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mainf}
+\chapter{Introduction}
+    WILL A PR BE MERGED WITHIN 30 DAYS?
+
+    \section{Background and Case Selection}
+    
+\chapter{Data Collection and Preparation}
+    The GitHub Activity Data is a 3TB+ dataset contains a full snapshot of the content of more than 2.8 million open source GitHub repositories including more than 145 million unique commits, over 2 billion different file paths, and the contents of the latest revision for 163 million files.
+
+    This public dataset is hosted in Google BigQuery. \url{https://console.cloud.google.com/marketplace/product/github/github-repos?project=gen-lang-client-0910815002}
+
+    We selected a group of features, that can be divided into 5 sections:
+
+    \begin{itemize}
+        \item Timestamps: Creation time, Closing time and its lifetime in minutes
+        \item PR size: num lines added, num lines deleted, num changed files, num commits
+        \item Text-derived: length of title and body, the content of the title and its prefix, if existent
+        \item Author: role, is admin or not, type and login name
+        \item Repo: name, language, stars, forks, open issues, size in kb, branch
+        \item Other properties known at creation: is draft or not, if is a cross fork and if mantainer can modify
+    \end{itemize}
+
+    After a quick analysis, we came into realizition that some of the split Humans/Bots from the table 'opened', the 'pull\_request.user.type' atribute, even though its values are set as 'Bots' or 'User', it labels them based if the account is originated from a GitHub App (such as dependabot, renovate or github-actions).
+
+    That means if someone created a user, but the opertation of this user were controlled by a bot, such as in automated processes, the dataset still captures it as normal User. The exmaple below shows how does this affect to our dataset:
+
+    The figure~\ref{fig:uncleaned-merge-rate-decile-title-humans} shows the length of the title of the \gls{pr} sectioned in 10 bins grouped by deciles, and the merge rate of each of those bins. The dotted line represents the overall merging rate of the dataset. 
+
+    We can observe that most of the starting bins have a difference of 5 characters, but between fourth and fifth bins the character difference is of only 2, so a lot of the \gls{pr}s have a length between 26 and 28. We can also see that the merge rate of that particular bin is specially low compared to all the rest. Figure~\ref{fig:uncleaned-merge-rate-decile-title-bots} displays the same graph from the Bots dataset. We can observe that in this case the first bin already starts at 29, although in this case the merge rate is over the merge rate of this dataset.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/uncleaned-merge-rate-decile-title-humans.png}
+        \caption{Overall Merge Rate vs Title Length Decile (Humans).}
+        \label{fig:uncleaned-merge-rate-decile-title-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/uncleaned-merge-rate-decile-title-bots.png}
+        \caption{Overall Merge Rate vs Title Length Decile (Bots).}
+        \label{fig:uncleaned-merge-rate-decile-title-bots}
+    \end{figure}
+
+    Uppon further inspection, \ref{tab:title-length-25-to-30-count-merge-rate} shows the merge rate and amount of samples on each of the distinct title lengths between 25 and 30. There is clearly an outlier at length 27 at +90k while all the others are slightly above +20k. The merge rate for this length is also extremely low, at 11.74\%, compared to the rest. This could indicate a title pattern or structure that a lot of \gls{pr}s follow, and that these are all unmerged.
+
+    \input{resources/tables/title-length-25-to-30-count-merge-rate.tex}
+
+    We grouped the dataframe by titles that are all 27 characters of length and counted its appearings. The top 10 are shown in the table~\ref{tab:title-27-len-top-10-count}. The table~\ref{tab:title-27-repo-names-top-10} shows the name of the top 10 most active repositories that have the title length at 27.
+
+    \input{resources/tables/title-27-len-top-10-count.tex}
+
+    \input{resources/tables/title-27-repo-names-top-10.tex}
+
+    See that all of them are automated tests by different \gls{aws} repositores
+
+    Lets see now the top most active repositories in the humans dataset and its merge rates:
+
+    \input{resources/tables/top-active-repos-merge-rate.tex}
+
+\chapter{Evaluation and Results}
+
+\chapter{Conclusion and Future Work}
+
+\end{mainf}
+
+
+%-------------------------------------------
+%%%%% BIBLIOGRAPHY %%%%%
+%-------------------------------------------
+\begin{bibliof}
+%\nocite{*} % If applicable, uncomment this line to display all entries in the .bib file
+\bibliography{bibliography}
+\end{bibliof}
+%-------------------------------------------
+\end{document}

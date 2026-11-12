@@ -1,0 +1,34 @@
+{
+\renewcommand{\arraystretch}{0.7}
+\footnotesize
+\singlespacing
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} }
+\caption{Title Length Count (Between 25 and 30) and its Merge Rate} \label{tab:title-length-25-to-30-count-merge-rate} \\
+\toprule
+\textbf{Title Length} & \textbf{Number of PRs} & \textbf{Merged Rate} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{{\tablename} \thetable{} -- Continued from previous page} \\
+\toprule
+\textbf{Title Length} & \textbf{Number of PRs} & \textbf{Merged Rate} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+25 & 22810 & 49.13\% \\
+26 & 22765 & 47.63\% \\
+27 & 90036 & 11.74\% \\
+28 & 21525 & 49.22\% \\
+29 & 21673 & 48.64\% \\
+30 & 20599 & 48.05\% \\
+
+\end{longtable}
+}

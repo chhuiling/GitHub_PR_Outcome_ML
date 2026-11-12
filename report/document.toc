@@ -1,0 +1,10 @@
+\babel@toc {american}{}\relax 
+\contentsline {chapter}{ABSTRACT}{ii}{chapter*.1}%
+\contentsline {chapter}{LIST OF ABBREVIATIONS}{iv}{section*.2}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.4}%
+\contentsline {section}{\numberline {1.1}Background and Case Selection}{1}{section.5}%
+\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{2}{chapter.6}%
+\contentsline {chapter}{\numberline {3}Evaluation and Results}{6}{chapter.9}%
+\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{7}{chapter.10}%
+\contentsline {chapter}{BIBLIOGRAPHY}{8}{section*.11}%
+\setcounter {tocdepth}{0}

@@ -1,0 +1,249 @@
+% University of Pennsylvania PhD Dissertation LaTeX Template upennstyle.sty
+% Adapted from Penn Biostat LaTeX Template, which was modified from the Dissertation Template for Wharton PhD Candidates in LaTeX.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{upennstyle}[2026/08/23 University of Pennsylvania Dissertation Style]
+
+\RequirePackage[margin=1in,
+                nohead,
+                includeheadfoot,
+                letterpaper]{geometry} 
+\RequirePackage[T1]{fontenc}
+\RequirePackage[american]{babel}
+\RequirePackage{csquotes}
+\RequirePackage{amsthm}
+\RequirePackage{amsmath,amssymb,amsfonts}
+\RequirePackage{amscd}
+\RequirePackage{calc}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{multirow}
+\RequirePackage{blindtext}
+\RequirePackage{fancyvrb}
+\RequirePackage{appendix}
+\RequirePackage[doublespacing]{setspace} % Sets double-spacing for the main document. Ad hoc commands required for single space tables, etc.
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{pdflscape}
+\RequirePackage{tocloft}
+\RequirePackage{parskip} % Improves management of the Dutch paragraph style
+\RequirePackage[compact]{titlesec}
+
+\usepackage{adjustbox, pdflscape, booktabs, graphicx, colortbl}
+\usepackage{xcolor}
+
+% LINKS
+\RequirePackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{
+    breaklinks=true
+}
+\urlstyle{same}
+
+% ACRONYMS & ABBREVIATIONS
+\RequirePackage[abbreviations,toc,stylemods={long}]{glossaries-extra}
+\setabbreviationstyle[acronym]{long-short}
+
+
+% CHAPTERS AND SECTIONS
+\renewcommand{\beforetitleunit}{0pt}
+\titleformat{\section}[hang]{\large}{\thesection.}{6pt}{}
+\titleformat{\subsection}[hang]{\normalsize}{\thesubsection.}{6pt}{}
+\counterwithout{footnote}{chapter}
+
+
+% TABLE OF CONTENTS TITLE    
+\renewcommand{\cftbeforetoctitleskip}{-21pt} % Vertical space above title
+\renewcommand{\cfttoctitlefont}{\large}
+\addto\captionsamerican{\renewcommand{\contentsname}{\hfill TABLE OF CONTENTS \hfill}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftaftertoctitleskip}{21pt} % Vertical space below title
+
+% TOC ENTRIES
+\setcounter{tocdepth}{1} % Only show chapters and sections in ToC
+\renewcommand{\cftchapfont}{\upshape}
+\renewcommand{\cftchapleader}{\upshape\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappagefont}{\upshape}
+\renewcommand{\cftchappresnum}{CHAPTER }
+\renewcommand{\cftchapaftersnum}{ :}
+\newlength{\mylen} % A "scratch" length
+\settowidth{\mylen}{\cftchappresnum \cftchapaftersnum} % Extra space
+\addtolength{\cftchapnumwidth}{\mylen} % Add the extra space
+
+
+% LIST OF ABBREVIATIONS
+\newglossarystyle{alignedabbrev}{%
+  \renewenvironment{theglossary}%
+    {\begin{longtable}{@{}p{3.2cm}@{\hspace{1em}}p{\dimexpr\textwidth-3.2cm-1em\relax}@{}}}%
+    {\end{longtable}}%
+  \renewcommand*{\glossaryheader}{}%
+  \renewcommand*{\glsgroupheading}[1]{}%
+  \renewcommand*{\glossentry}[2]{%
+    \glsentryitem{##1}\textbf{\glstarget{##1}{\glossentryname{##1}}} &
+    \glossentrydesc{##1}\tabularnewline
+  }%
+  \renewcommand*{\subglossentry}[3]{%
+    \glossentry{##2}{##3}%
+  }%
+  \renewcommand*{\glsgroupskip}{}%
+}
+\newcommand{\makelistofabbreviations}{%
+  \clearpage
+  \titleformat{\chapter}[hang]{\large\centering}{\thechapter}{0pt}{}%
+  \titlespacing*{\chapter}{0pt}{-33pt}{20pt}%
+  \begin{singlespacing}
+  \printunsrtglossary[
+    type=\glsxtrabbrvtype,
+    title={LIST OF ABBREVIATIONS},
+    style=alignedabbrev,
+    nonumberlist
+  ]
+  \end{singlespacing}
+  \clearpage
+}
+
+
+% =========================================================
+% TITLE PAGE (Stanford Undergrad Honors Style)
+% =========================================================
+
+% 1. Metadata definition commands
+\newcommand{\dept}[1]{\gdef\@dept{#1}}
+\newcommand{\module}[1]{\gdef\@module{#1}}
+\newcommand{\institution}[1]{\gdef\@institution{#1}}
+\newcommand{\principaladvisor}[1]{%
+  \gdef\@principaladvisor{#1}%
+  \expandafter\gdef\csname supervisor@\endcsname{#1}%
+}
+\newcommand{\patitle}[1]{\gdef\@patitle{#1}}
+\newcommand{\padept}[1]{\gdef\@padept{#1}}
+
+\newcount\cosup@cnt
+\cosup@cnt=0
+
+\newcommand{\coprincipaladvisor}[1]{%
+  \gdef\@coprincipaladvisor{#1}%
+  \expandafter\gdef\csname cosupervisor@\endcsname{#1}%
+  \cosup@cnt=1
+}
+\newcommand{\copatitle}[1]{\gdef\@copatitle{#1}}
+\newcommand{\copadept}[1]{\gdef\@copadept{#1}}
+
+% Defaults to avoid errors if omitted
+\let\@module\@empty
+\let\@dept\@empty
+\let\@institution\@empty
+\let\@principaladvisor\@empty
+\let\@patitle\@empty
+\let\@padept\@empty
+\let\@coprincipaladvisor\@empty
+\let\@copatitle\@empty
+\let\@copadept\@empty
+\expandafter\gdef\csname supervisor@\endcsname{}
+\expandafter\gdef\csname cosupervisor@\endcsname{}
+
+% 2. \maketitle wrapper
+\renewcommand\maketitle{\par
+  \begingroup
+    \singlespacing
+    \@maketitle
+    \pagenumbering{roman}
+  \endgroup
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+}
+
+% 3. Layout definition 
+\newcommand{\@maketitle}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{4cm}
+    
+    {\normalsize\MakeUppercase{\@title} \par}
+    
+    \vspace{3.8cm}
+    
+    {\normalsize \@author \par}
+    \vspace{0.8cm}
+    {\normalsize \@institution \par}
+    {\normalsize \@date \par}
+    
+    \vspace{4cm}
+    
+    {\normalsize A report submitted to the CA ONE in partial fulfillment of the requirements for the module \\\@module \\of the degree of \\\@dept }
+    
+    \vfill
+    
+    {\normalsize Advisor: \@principaladvisor \par}
+
+    \vspace*{1.5cm}
+  \end{center}
+  \clearpage
+}
+
+
+\newcommand{\makespecializationtitle}{\par
+  \begingroup
+     \singlespacing
+      \@makespecializationtitlepage
+      \pagenumbering{roman}
+  \endgroup
+  \global\let\makespecializationtitle\relax
+  \global\let\@makespecializationtitle\relax
+  \global\let\@commitee\@empty
+  \global\let\committee\relax
+  \global\let\and\relax
+}
+
+
+\newcommand{\ifundefined}[1]{\expandafter\ifx\csname#1\endcsname\relax}
+
+
+% ABSTRACT
+\renewcommand{\abstract}[1]{%
+    \expandafter\gdef\csname abstract@\endcsname{#1}}
+\newcommand{\makeabstract}{%
+   \titleformat{\chapter}[hang]{\large\center}{\thechapter}{0pt}{}%
+   \titlespacing*{\chapter}{0pt}{-33pt}{6pt}% Key value is -33 pt
+   \chapter*{ABSTRACT} \vskip -0.3em%
+   \addcontentsline{toc}{chapter}{ABSTRACT}% Adds entry to Table of Contents
+   \begin{center}%
+   {\MakeUppercase{\@title}} \vskip 0em%
+   {\@author} \vskip -0.3em%
+   \end{center}%
+    {\csname abstract@\endcsname}%
+    \clearpage%
+}
+
+
+% MAIN TEXT
+\newenvironment{mainf}{%
+  \titleformat{\chapter}[display]{\large\center}{CHAPTER \thechapter}{0pt}{}
+  \titlespacing*{\chapter}{0pt}{-33pt}{6pt} % Key value is -33 pt
+  \newpage%
+  \pagenumbering{arabic}%
+  \pagestyle{plain} % This has to be repeated here because the lists change the style
+}{}
+
+% APPENDIX
+\newenvironment{append}{%
+\renewcommand{\thechapter}{\Alph{chapter}}
+\setcounter{chapter}{0}
+\titleformat{\chapter}[display]{\large\center}{APPENDIX \thechapter}{0pt}{}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX }}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+}
+
+% BIBLIOGRAPHY
+\newenvironment{bibliof}{%
+\singlespacing
+\renewcommand\bibname{BIBLIOGRAPHY}
+\titleformat{\chapter}[hang]{\large\center}{\thechapter}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-25pt}{15pt}
+\setlength{\bibsep}{\baselineskip}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+}{}
