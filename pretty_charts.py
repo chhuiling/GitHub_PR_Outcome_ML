@@ -3,10 +3,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 import matplotlib.dates as mdates
-from pyspark.sql import functions as F
+from lifelines import KaplanMeierFitter
 
-palette = sns.color_palette("magma")
-bicolor = sns.color_palette("magma", 2)
+palette = sns.color_palette("PuRd")
+bicolor = sns.color_palette("PuRd", 2)
 
 def symmetric_barplots(data, labels, title):
     max_val = max(map(max, data.values())) * 1.05
@@ -72,8 +72,9 @@ def bar_with_a_line(bar, line, bins, title, xlabel, ylabel1, ylabel2):
     plt.show()
 
 
-def rate_comparison_bars(df, title, xlabel, ylabel):
-    fig, ax = plt.subplots(figsize=(15, 5))
+def rate_comparison_bars(df, title, xlabel, ylabel, ax=None):
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(15, 5))
     (df.div(df.sum(axis=1), axis=0).fillna(0) * 100).plot.barh(stacked=True, ax=ax, color=bicolor, width=0.8)
 
     ax.grid(axis="x", linestyle='--', alpha=0.5)
@@ -84,11 +85,13 @@ def rate_comparison_bars(df, title, xlabel, ylabel):
     ax.invert_yaxis()
     sns.despine(ax=ax)
     ax.set_title(title)
-    plt.show()
+    if ax is None:
+        plt.show()
 
 
-def bar_with_a_straight_line(df, line, title, xlabel, ylabel):
-    fig, ax = plt.subplots(figsize=(15,5))
+def bar_with_a_straight_line(df, line, title, xlabel, ylabel, ax=None):
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(15, 5))
 
     ax.bar(range(len(df)), df.values, color=bicolor[1])
     ax.axhline(line, color=bicolor[0], ls="--", lw=1)
@@ -101,8 +104,98 @@ def bar_with_a_straight_line(df, line, title, xlabel, ylabel):
     ax.set_ylabel(ylabel)
     sns.despine(ax=ax)
     ax.set_title(title)
+
+    if ax is None:
+        plt.show()
+
+
+def kaplan_meier(df, title, xlabel, ylabel):
+    fig, ax = plt.subplots(figsize=(15, 5))
+
+    for (name, g), col in zip(df.groupby("group"), bicolor):
+        KaplanMeierFitter().fit(g["duration"], g["event"], label=name).plot_survival_function(ax=ax, color=col)
+
+    sns.despine(ax=ax)
+    ax.grid(linestyle='--', alpha=0.5)
+    ax.set_xscale("log")
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
     plt.show()
 
+
+def horizontal_barplot(df, y, x, title, xlabel, ylabel):
+    fig, ax = plt.subplots(figsize=(15, 5))
+
+    sns.barplot(data=df, y=y, x=x, color=bicolor[1], legend=False, ax=ax)
+
+    sns.despine(ax=ax)
+    ax.grid(linestyle='--', alpha=0.5)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+    plt.show()
+
+
+def area_line_with_rate(x, y, err, rate, title, xlabel="", ylabel="", ax=None):
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(15, 5))
+
+    ax.fill_between(x, y - err, y + err, color=bicolor[0], alpha=0.2)
+    ax.plot(x, y, color=bicolor[0])
+    ax.axhline(rate, ls="--", color=bicolor[1])
+
+    ax.tick_params(labelbottom=False)
+    sns.despine(ax=ax)
+    ax.grid(linestyle='--', alpha=0.5)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+
+    if ax is None:
+        plt.show()
+    
+
+def log_bar(x, n, title, xlabel="", ylabel="", ax=None):
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(15, 5))
+
+    width = 0.8 * np.median(np.diff(x)) if len(x) > 1 else 0.2
+    ax.bar(x, n, width=width, color=bicolor[1])
+    ax.set_yscale("log")
+    sns.despine(ax=ax)
+    ax.grid(linestyle='--', alpha=0.5)
+    ax.set_xlim(-0.1, 5.8)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_title(title)
+
+    if ax is None:
+        plt.show()
+
+
+def double_layered_donut(df, title, ax=None):
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(15, 5))
+
+    arr = df.to_numpy(dtype=float)
+    total = arr.sum()
+
+    outer_labels = [f"{r}" for r, n in df.sum(axis=1).items()]
+    ax.pie(arr.sum(axis=1), radius=1, labels=outer_labels, labeldistance=1.08, colors=bicolor, wedgeprops=dict(width=0.3, edgecolor="w"))
+
+    inner_wedges, _ = ax.pie(arr.flatten(), radius=0.7, colors=palette, wedgeprops=dict(width=0.3, edgecolor="w"))
+
+    legend_labels = [f"{r} · {c}: {100 * v / total:.1f}%"
+                     for r, row in zip(df.index, arr)
+                     for c, v in zip(df.columns, row)]
+    ax.legend(inner_wedges, legend_labels, loc="center left", bbox_to_anchor=(1.05, 0.5), frameon=False)
+
+    ax.set_aspect("equal")
+    ax.set_title(title)
+
+    if ax is None:
+        plt.show()
 
 
 """
