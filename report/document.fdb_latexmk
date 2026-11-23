@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex document"] 1794506822.53079 "document.aux" "document.bbl" "document" 1794506823.696 0
+["bibtex document"] 0 "document.aux" "document.bbl" "document" 1795206690.1034 -1
   "./bibliography.bib" 1794342926.42944 709 da9d35c8031620da79e3451bc6f68401 ""
   "/usr/share/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1775415801 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "document.aux" 1794506823.54078 4049 2a9796e29c4e3e82da4ae1e1844e6b3d "pdflatex"
+  "document.aux" 1795206689.97002 6579 835a632676984c0caa6f140b0a83a58c "pdflatex"
   (generated)
   "document.bbl"
   "document.blg"
   (rewritten before read)
-["pdflatex"] 1794506822.59056 "/home/alicia/DBS/BIG-DATA/CA2/report/document.tex" "document.pdf" "document" 1794506823.69612 0
-  "/home/alicia/DBS/BIG-DATA/CA2/report/document.tex" 1794506710.99316 6496 d2666e2ac90ae8fc5da1898e69645b52 ""
+["pdflatex"] 1795206689.0639 "/home/alicia/DBS/BIG-DATA/CA2/report/document.tex" "document.pdf" "document" 1795206690.10352 0
+  "/home/alicia/DBS/BIG-DATA/CA2/report/document.tex" 1795206686.54526 14607 5945389e984ebe830e4394697144f4b4 ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1775415801 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1775415801 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/share/texmf-dist/fonts/map/fontname/texfonts.map" 1775415801 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -161,15 +161,21 @@
   "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792833108 5385779 47c0c393a77fd4a098bacfd57d66b88a ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1792833083 2328197 cb3544c1f336630f2cc1b7a595c2e2ae ""
-  "document.aux" 1794506823.54078 4049 2a9796e29c4e3e82da4ae1e1844e6b3d "pdflatex"
-  "document.bbl" 1794506822.58764 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex document"
-  "document.out" 1794506823.54478 996 70777128a029653db94f36e457584b12 "pdflatex"
-  "document.tex" 1794506710.99316 6496 d2666e2ac90ae8fc5da1898e69645b52 ""
-  "document.toc" 1794506823.54668 630 40d1cdcac344f68a730d0eb09c424fc8 "pdflatex"
-  "resources/abbreviations.tex" 1794506200.30349 87 90e31a4e29ce8ea214ca2b6e190050cc ""
+  "document.aux" 1795206689.97002 6579 835a632676984c0caa6f140b0a83a58c "pdflatex"
+  "document.bbl" 1795196363.58473 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex document"
+  "document.out" 1795206689.97302 997 360e3806409f85d7e6ad868df4edbbe3 "pdflatex"
+  "document.tex" 1795206686.54526 14607 5945389e984ebe830e4394697144f4b4 ""
+  "document.toc" 1795206689.97445 929 8292e950242924bba148727004cff90d "pdflatex"
+  "resources/abbreviations.tex" 1795110278.10333 131 cfc1b162e856686fc174b66dcf382c9b ""
   "resources/abstract.tex" 1794342926.44257 42 f94b4848fbf3230f9340c7ada736e779 ""
+  "resources/images/pr_creation_timeline.png" 1795204395.99969 66220 26e62587b43ee998401962d75e5259bf ""
+  "resources/images/target_distribution_1.png" 1795196128.63843 32288 2d670202d8506b1a77d9cbb0eb6d43f7 ""
+  "resources/images/target_distribution_2.png" 1795196142.25661 30099 0d1e90dfcc8c7fde4837f01330b5c5fa ""
   "resources/images/uncleaned-merge-rate-decile-title-bots.png" 1794481682.81589 40867 ea71eed1a91ffec3f07e08439601070d ""
   "resources/images/uncleaned-merge-rate-decile-title-humans.png" 1794481638.52105 42425 9e6afd9fdcde0605fd55d52955be047e ""
+  "resources/tables/initial_data_schema.tex" 1795112155.24597 3023 af493e89b377ba6634804988d52e27aa ""
+  "resources/tables/repos_to_filter.tex" 1795103096.04597 2004 3a77f562e2befa7394ac4a1b4b78cca0 ""
+  "resources/tables/sus_file_extract.tex" 1795110854.82566 1426 d4b71a5fbbd3aada8226e0324d0ab7c5 ""
   "resources/tables/title-27-len-top-10-count.tex" 1794505430.81633 930 0ea414cfd9730e3635b5bf8fcb3054c2 ""
   "resources/tables/title-27-repo-names-top-10.tex" 1794505641.16358 1748 af79f54d4fd6833d7541fb1e20717358 ""
   "resources/tables/title-length-25-to-30-count-merge-rate.tex" 1794504991.74336 867 805960bf8779d387dc2a5bad00ff5764 ""

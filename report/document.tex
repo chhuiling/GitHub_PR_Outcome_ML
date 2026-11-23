@@ -20,10 +20,10 @@
 \title{GitHub Actions: \\PR Outcomes Classification}
 \author{Alejandro Reoyo, Huiling Chen, Oscar Jia}
 \date{18 December 2026, 11:59 PM}
-\module{Big Data Analytics}
+\module{Big Data: Achieving Scale}
 \dept{BSc (Hons) in Computing (Data Analytics and Big Data)}
 \institution{Dublin Business School}
-\principaladvisor{Tsdvisor name}
+\principaladvisor{Nitya Govindaraju}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -53,11 +53,31 @@
 
 \begin{mainf}
 \chapter{Introduction}
-    WILL A PR BE MERGED WITHIN 30 DAYS?
 
-    \section{Background and Case Selection}
+    \section{Motivation and Objective}
+    GitHub is the largest platform for collaborative software development, and the \gls{pr} is the mechanism through which most changes reach a codebase. Whether a \gls{pr} is merged matters to contributors, who invest effort in it, and to maintainers, who must decide how to spend limited review time. At the same time, a growing share of \gls{pr} activity is automated. Dependency-update tools, continuous-integration workflows and AI coding agents now open large numbers of \gls{pr}s without a person writing them. Because these automated \gls{pr}s follow different workflows and review habits, we would not assume that what predicts a merge for a human contributor also applies to a bot.
+
+    This project uses a large, real-world event dataset to study that question. GitHub Archive records every public GitHub event, and we queried it through Google BigQuery. Our extract contains 2 millions \gls{pr}s opened between 15 and 31 July 2025.
+
+    The objective is a binary classification task: to predict, from properties known when a \gls{pr} is opened, whether the \gls{pr} will be merged within 30 days. We treat human-authored and bot-authored \gls{pr}s as two separate datasets. This lets us compare how merge outcomes and their drivers differ between the two, and avoids letting the much more predictable behaviour of some automated workflows dominate a single combined model.
+
+    Predicting \gls{pr} outcomes has been studied before. Joshi, 2023, a master’s thesis at Carleton University, used GitHub data to model \gls{pr} acceptance, and we use it as our main reference point. Our work differs in three ways: it uses more recent data, it compares bots and humans explicitly, and it is built on a distributed pipeline designed for data of this size.
+
+    This report has four objectives:
+
+    \begin{itemize}
+        \item Prepare the data. Build a clean dataset from the raw event data, define the target variable, and separate human and bot activity.
+        \item Explore it. Identify which PR, repository and author characteristics are associated with merging, and how this differs between humans and bots.
+        \item Model it. Train and compare several classifiers ([decision trees, LightGBM, XGBoost, ...]) on each dataset, using evaluation metrics suited to imbalanced classes.
+        \item Interpret the results. Examine which features drive the predictions, discuss limitations, and suggest directions for future work.
+    \end{itemize}
+
+    \section{Thesis Organization}
+    The report is organised as follows. Section 2 describes the data and its preparation, Section 3 presents the exploratory analysis, Section 4 explains the modelling approach, Section 5 reports and discusses the results, and Section 6 concludes.
+
     
 \chapter{Data Collection and Preparation}
+    \section{Data Separation}
     The GitHub Activity Data is a 3TB+ dataset contains a full snapshot of the content of more than 2.8 million open source GitHub repositories including more than 145 million unique commits, over 2 billion different file paths, and the contents of the latest revision for 163 million files.
 
     This public dataset is hosted in Google BigQuery. \url{https://console.cloud.google.com/marketplace/product/github/github-repos?project=gen-lang-client-0910815002}
@@ -109,6 +129,116 @@
     Lets see now the top most active repositories in the humans dataset and its merge rates:
 
     \input{resources/tables/top-active-repos-merge-rate.tex}
+
+    So aside from the 'camelia' group of repositories, Google has its testing \gls{pr}s, and \gls{aws} have another identified as 'canary' also with automated \gls{pr} tests. Some examples of repositories from \gls{aws} explaining the use of the canary deployments:
+
+    \begin{itemize}
+        \item \url{https://github.com/aws-samples/aws-codedeploy-linear-canary-deployments-blog}
+        \item \url{https://github.com/aws-samples/aws-lambda-deploy}
+        \item \url{https://github.com/aws-samples/eks-canary-deployment-stepfunction}
+    \end{itemize}
+
+    To have a real understanding and difference between human and bot behaviour, we decided to move all these automated tests to the 'Bots' dataset. The criteria to select the repositories of automated test using 'User' as author type, are as follows:
+
+    \begin{itemize}
+        \item Any that contains any of these keywords: canary, donottouch, integration-test, pullrequestscan, -probe
+        \item More than 400 \gls{pr}s in 2 weeks time.
+        \item Having less or equal to 3 authors.
+    \end{itemize}
+
+    \input{resources/tables/repos_to_filter.tex}
+
+    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: Merge rates at 0.9\%-1.0\%, or at completely 0.0\%. The repositories with merge rates between 0-36\% and 0.67\%, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. To verify this statement, we compiled a file with the entire list of the repositories that could potentially be used for automation processes, with their name and branch. Table~\ref{tab:sus_file_extract} shows a small extract of this file.
+
+    \input{resources/tables/sus_file_extract.tex}
+
+    Either the repository name or the \gls{pr} title mostly confirms that those are \gls{pr} generated from automated workflows, or \gls{llm} solution pipelines. We will remove them all and move them to the bots dataset.
+
+
+    After this redristibution, the 'humans' dataset, composed by normal user behaviour will have a total amount of 1085451 examples, while the 'bots' dataset, composed by AI type of user accounts and automated workflows will be composed by 914549 examples.
+
+
+    \section{Data Visualization}
+    The table~\ref{tab:initial_data_schema} shows the schema of all features we are working with. The column 'author\_type' is the main filter to see if the \gls{pr} is originated by a normal user or bot.
+
+    \input{resources/tables/initial_data_schema.tex}
+
+    As the figure~\ref{fig:target-distribution-1} shows, both datasets have a similar shape, most of the outcomes sits on either merged or unclosed after 30 days. For this project, we will merge the 'unclosed after 30 days' and the non-merged '0'. The merge outcome can be seen at figure~\ref{fig:target-distribution-2}.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/target_distribution_1.png}
+        \caption{Target distribution.}
+        \label{fig:target-distribution-1}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/target_distribution_2.png}
+        \caption{Target distribution (merged).}
+        \label{fig:target-distribution-2}
+    \end{figure}
+
+    There is a heavier imbalance in the bots dataset compared to the humans one, a ratio of about 2.3 to 1. Given that the minority class still has around 280000 samples it should be enough data to model without having to resample. Furthermore, in this case oversampling (like SMOTE) may bloat training time and memory on 1M rows for little or no gain, and on the other hand, undersampling throws away more than 300000 real examples unnecessarily.
+
+    In conclusion, we will keep untouched the dataset samples with the possibility of weighting class weights.
+
+    The following sections showcase a more detailed understanding of each feature and its relation with the target label 'is\_merged'.
+
+    \section{Time Features}
+    The query we implemented obtains all of the \gls{pr}s originated from the 15 of july, until it reaches a limit of two million. The limit was reached on the first of august. The figure~\ref{fig:pr-creation-timeline} shows a lineplot of all the \gls{pr}s created every day included on these two weeks, having the weekends (saturday and sunday) shaded with light blue.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/pr_creation_timeline.png}
+        \caption{\gls{pr} creation timeline.}
+        \label{fig:pr-creation-timeline}
+    \end{figure}
+
+    Both datasets show a decline in \gls{pr} creations on Fridays and Saturdays, though the drop is sharper in the bot dataset. Overall, human activity remains more stable, whereas bot activity exhibits steeper fluctuations, including two pronounced spikes on Thursday, July 18, and Monday, July 22. These peaks may reflect higher baseline activity on Mondays and Thursdays, while the quieter second week could be explained either by scheduled maintenance/pauses in automated services toward the end of July or simply by unusually high activity during the first week. Determining the exact cause would require broader data collection and further investigation, which falls outside the scope of this project.
+    
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/pr_created_weekday_humans.png}
+        \caption{\gls{pr} creation per weekday (Humans).}
+        \label{fig:pr-creation-weekday-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/pr_created_weekday_bots.png}
+        \caption{\gls{pr} creation per weekday (Bots)}
+        \label{fig:pr-creation-weekday-b}
+    \end{figure}
+
+    The figures~\ref{fig:pr-creation-weekday-h} and ~\ref{fig:pr-creation-weekday-b} shows the volume of \gls{pr} created per weekday and its merge rates. We can notice that overall, the humans dataset maintain a more balanced volume through the entire week, and on weekends this number deacreses. Surprisingly, the \gls{pr}s created on those days tend to be merged more successfully than on average. The bots dataset have a similar behaviour, although there is a much bigger irregularity of \gls{pr} volume during weekdays.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/open_vs_close_humans.png}
+        \caption{Open vs close ratio timeline (Humans).}
+        \label{fig:open-vs-close-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/open_vs_close_bots.png}
+        \caption{Open vs close ratio timeline (Bots)}
+        \label{fig:open-vs-close-b}
+    \end{figure}
+
+    The following figures display the ratio of opened and closed \gls{pr}s of each day. Although the opening volumes are more irregular in the bots dataset, the closing volumns mantain a similar shape, most of the \gls{pr}s are closed immediatelly or soon after its creation, having significantly less closed during the following days, and the bots dataset's close rate is overall almost one third lesser than the humans.
+
+    If we check the merging rate for the amount of time a \gls{pr} lives, meaning how much time passes from its creation until someone accepts or declines it, we can notice two very different shapes, as the following figures shows.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/lifetime_merge_rate_humans.png}
+        \caption{Lifetime and merge rate (Humans).}
+        \label{fig:lifetime-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegLifetime and merge rate (Bots)}
+        \label{fig:lifetime-bots}
+    \end{figure}
 
 \chapter{Evaluation and Results}
 

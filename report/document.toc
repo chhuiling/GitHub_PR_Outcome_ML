@@ -2,9 +2,13 @@
 \contentsline {chapter}{ABSTRACT}{ii}{chapter*.1}%
 \contentsline {chapter}{LIST OF ABBREVIATIONS}{iv}{section*.2}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.4}%
-\contentsline {section}{\numberline {1.1}Background and Case Selection}{1}{section.5}%
-\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{2}{chapter.6}%
-\contentsline {chapter}{\numberline {3}Evaluation and Results}{6}{chapter.9}%
-\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{7}{chapter.10}%
-\contentsline {chapter}{BIBLIOGRAPHY}{8}{section*.11}%
+\contentsline {section}{\numberline {1.1}Motivation and Objective}{1}{section.5}%
+\contentsline {section}{\numberline {1.2}Thesis Organization}{2}{section.6}%
+\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{3}{chapter.7}%
+\contentsline {section}{\numberline {2.1}Data Separation}{3}{section.8}%
+\contentsline {section}{\numberline {2.2}Data Visualization}{8}{section.11}%
+\contentsline {section}{\numberline {2.3}Time Features}{11}{section.14}%
+\contentsline {chapter}{\numberline {3}Evaluation and Results}{12}{chapter.16}%
+\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{13}{chapter.17}%
+\contentsline {chapter}{BIBLIOGRAPHY}{14}{section*.18}%
 \setcounter {tocdepth}{0}
