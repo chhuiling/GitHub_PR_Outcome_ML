@@ -236,10 +236,87 @@
     \end{figure}
     \begin{figure}[htbp]
         \centering
-        \includegLifetime and merge rate (Bots)}
+        \includegraphics[width=0.7\textwidth]{resources/images/lifetime_merge_rate_bots.png}
+        \caption{Lifetime and merge rate (Bots).}
         \label{fig:lifetime-bots}
     \end{figure}
 
+    In the Kaplan-Meier chart (figure~\ref{fig:kaplan-meier}), we can see that within 1 minute, around 75\% of \gls{pr}s are closed on either dataset, bots tend to close a bit more at this time. The two lines cross at around 10 minutes, and from that time forward, humans dataset stays lower than the bots one. Meaning that humans tend to close more than bots when the \gls{pr} has been opened by 10 minutes.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/kaplan-meier-timeline.png}
+        \caption{Kaplan Meier chart (Time until \gls{pr} closes).}
+        \label{fig:kaplan-meier}
+    \end{figure}
+
+
+    \section{Author Features}
+    Aside from the distinction of Bots and Normal Users, the account requesting a \gls{pr} on a given repository can be defined in 5 distinct roles.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/author-role-distributions.png}
+        \caption{Github Author Roles Distribution.}
+        \label{fig:role-distribution}
+    \end{figure}
+
+    The figures~\ref{fig:role-merge-distribution-h} and \ref{fig:role-merge-distribution-b} display the merge rate from the \gls{pr}s based on the role of its creator. This feature does not seem to affect the humans dataset as much as in the bots one. It is fairily balanced through all the the labels, except the 'None' role, where the merge rate decreases about 20\%. On the other hand, in the bots dataset, the rates differ significantly by role. Having member as the most merged (although it might be due to the low sample volume, only at 26, having only 13 successfully merged positions it at 50\%) and 'Owner' is surprisingly low with less than 10\% merge rate.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/role-merge-distribution-humans.png}
+        \caption{Author Roles Merge Rate Distribution (Humans).}
+        \label{fig:role-merge-distribution-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/role-merge-distribution-bots.png}
+        \caption{Author Roles Merge Rate Distribution (Bots).}
+        \label{fig:role-merge-distribution-b}
+    \end{figure}
+
+    The next section represents six different \gls{pr} shape features: \texttt{additions} (for number of added lines), \texttt{deletions} (for number of deleted lines), \texttt{changed\_files}, \texttt{commits}, \texttt{body\_length} and \texttt{title\_length}. They are represented as in quantile edges collapsed on skewed columns and \gls{ecdf}.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/numeric-features-rate-humans.png}
+        \caption{Numeric Features Merge Rate (Humans).}
+        \label{fig:numeric-features-merge-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/numeric-features-ecdf-humans.png}
+        \caption{Numeric Features \gls{ecdf} (Humans).}
+        \label{fig:numeric-features-ecdf-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/numeric-features-rate-bots.png}
+        \caption{Numeric Features Merge Rate (Bots).}
+        \label{fig:numeric-features-merge-bots}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/numeric-features-ecdf-bots.png}
+        \caption{Numeric Features \gls{ecdf} (Bots).}
+        \label{fig:numeric-features-ecdf-bots}
+    \end{figure}
+
+    These features are much more informative for bots than for humans. Merge rates in the bots plots range from about 5\% to 55\%. For humans they mostly sit between 40\% and 50\%, with only two exceptions (long bodies and smaller \gls{pr}s). Based on these features, we can expect better model scores on bots than on humans, and expect humans to depend more on other features.
+
+    For the humans dataset, \gls{pr} size features do not seem to carry important information, all the \gls{ecdf} curves overlap, and for bars, the only important characteristic to point out is that when the \texttt{body\_length} is long (+1500 words) the merge rate drops to about 22\% (half of the general merge rate).
+    The \texttt{title\_length} feature shows a slight decrease on merge rate as its length increases. And the \texttt{commits} bins can not really demonstrate anything other than two thirds or more of the \gls{pr}s are under 5 commits.
+
+    In the bots dataset, one-commit \gls{pr}s merge at about 24\% and \gls{pr}s with 2+ commits at about 55\%. The same applies for files (1 file about 22\%, 4+ files about 50-55\%). In the \gls{ecdf}, 86\% of unmerged bot \gls{pr}s have a single commit, against 63\% of merged ones. This could mean that bot \gls{pr}s where a person has touched or updated get merged, while untouched single-commit \gls{pr}s are left to expire.
+    Another interesting insight, is that in the \gls{ecdf} curves for \texttt{additions} and \texttt{deletions}, both have a very similar shape, where they overlap on small \gls{pr}s, but the unmerged ones have a heavier tail, meaning that the extreme values (outliers far from the average, in this case, values around 1000) are more probable than they would be under a standard "thin-tailed" curve like a normal bell curve.
+    In the feature of \texttt{body\_length} at the \gls{ecdf} curve, there is an increased, about 60\% of the \gls{pr} merged at the same number of characters (about 300), this pattern hints the existence of patterns. That bucket merges about 55\% of the times, way above the mean merge rate of the bots dataset.
+    For \texttt{title\_length}, the two lines almost overlap perfectly, and the bars are quite irregular. This probably points to the existance of different templates, rather than real insight.
+
+
+
+    \section{Repository Features}
+    
 \chapter{Evaluation and Results}
 
 \chapter{Conclusion and Future Work}
