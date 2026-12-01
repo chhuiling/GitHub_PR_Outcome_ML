@@ -23,7 +23,7 @@
 \bottomrule
 \endlastfoot
 
-is\_merged & INT64 & Outcome label: 1 if merged within 30 days, 0 if closed unmerged, NULL if still open & 0 \\
+is\_merged & INT64 & Outcome label: 1 if merged within 30 days, 0 otherwise & 0 \\
 additions & INT64 & Number of added lines in the pull request at creation & 0 \\
 deletions & INT64 & Number of deleted lines in the pull request at creation & 0 \\
 changed\_files & INT64 & Number of changed files in the pull request at creation & 0 \\
@@ -33,7 +33,7 @@ is\_author\_admin & INT64 & Binary indicator (1 or 0) for whether the author is 
 author\_type & STRING & Account type of the pull request author & 0 \\
 author\_login & STRING & GitHub username login of the pull request author & 0 \\
 repo\_name & STRING & Full repository name with fallback to top-level repo name & 0 \\
-repo\_language & STRING & Primary programming language of the base repository & 0 \\
+repo\_language & STRING & Primary programming language of the base repository & 187024 \\
 repo\_stars & INT64 & Star count of the base repository at PR creation & 0 \\
 repo\_forks & INT64 & Fork count of the base repository at PR creation & 0 \\
 repo\_open\_issues & INT64 & Open issue count of the base repository at PR creation & 0 \\
@@ -48,8 +48,8 @@ has\_body & INT64 & Binary indicator (1 or 0) for whether the PR body is non-emp
 title\_prefix & STRING & Lowercase prefix before a colon in the PR title & 0 \\
 title & STRING & Pull request title text & 0 \\
 created\_at\_raw & STRING & PR creation timestamp string with fallback to event time & 0 \\
-closed\_at\_raw & STRING & Timestamp string when the PR was closed or merged within 30 days & 0 \\
-lifetime\_minutes & INT64 & Minutes elapsed between PR creation and close or merge & 0 \\
+closed\_at\_raw & STRING & Timestamp string when the PR was closed or merged within 30 days & 1036543 \\
+lifetime\_minutes & INT64 & Minutes elapsed between PR creation and close or merge & 1036543 \\
 
 \end{longtable}
 }

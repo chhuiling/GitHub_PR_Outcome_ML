@@ -1,0 +1,32 @@
+{
+\renewcommand{\arraystretch}{0.7}
+\footnotesize
+\singlespacing
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.4cm} }
+\caption{Top Programming Language Coverage and Minimum \gls{pr} Thresholds by Author Type} \label{tab:lang_coverage} \\
+\toprule
+\textbf{top\_k} & \textbf{Humans} & \textbf{Bots} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{{\tablename} \thetable{} -- Continued from previous page} \\
+\toprule
+\textbf{top\_k} & \textbf{Humans} & \textbf{Bots} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Top 10 & 81.1\% & 82.2\% \\
+Top 15 & 89.9\% & 91.5\% \\
+Top 20 & 95.4\% & 95.6\%  \\
+Top 30 & 99.8\% & 99.8\% \\
+
+\end{longtable}
+}
