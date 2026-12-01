@@ -55,21 +55,30 @@
 \chapter{Introduction}
 
     \section{Motivation and Objective}
-    GitHub is the largest platform for collaborative software development, and the \gls{pr} is the mechanism through which most changes reach a codebase. Whether a \gls{pr} is merged matters to contributors, who invest effort in it, and to maintainers, who must decide how to spend limited review time. At the same time, a growing share of \gls{pr} activity is automated. Dependency-update tools, continuous-integration workflows and AI coding agents now open large numbers of \gls{pr}s without a person writing them. Because these automated \gls{pr}s follow different workflows and review habits, we would not assume that what predicts a merge for a human contributor also applies to a bot.
+    GitHub is the largest platform for collaborative software development, and the \gls{pr} is the mechanism through which most changes reach a codebase. 
+    Whether a \gls{pr} is merged is decided by maintainers and repository owners after reviewing the content. 
+    At the same time, an increasing amount of \gls{pr} activity is being automated. 
+    Dependency-update tools, continuous-integration workflows and AI coding agents now open large numbers of \gls{pr}s without a person writing them. 
+    Because these automated \gls{pr}s follow different workflows and review habits, we would not assume that what predicts a merge for a human contributor also applies to a bot. \citep{pr-issue-comments}
 
-    This project uses a large, real-world event dataset to study that question. GitHub Archive records every public GitHub event, and we queried it through Google BigQuery. Our extract contains 2 millions \gls{pr}s opened between 15 and 31 July 2025.
+    This project uses the GitHub Archive, which records every public GitHub event, and we queried it through Google BigQuery. \citep{data}
+    Our extract contains 2 millions \gls{pr}s opened between 15 of July and 1 August 2025.
 
-    The objective is a binary classification task: to predict, from properties known when a \gls{pr} is opened, whether the \gls{pr} will be merged within 30 days. We treat human-authored and bot-authored \gls{pr}s as two separate datasets. This lets us compare how merge outcomes and their drivers differ between the two, and avoids letting the much more predictable behaviour of some automated workflows dominate a single combined model.
+    The objective is a binary classification task: to predict, from properties known when a \gls{pr} is opened, whether the \gls{pr} will be merged within 30 days. 
+    We treat human and bot \gls{pr}s as two separate datasets. 
+    This lets us compare how merge outcomes and their features differ between the two, and avoids letting the more predictable behaviour of automated workflows dominate a single combined model.
 
-    Predicting \gls{pr} outcomes has been studied before. Joshi, 2023, a master’s thesis at Carleton University, used GitHub data to model \gls{pr} acceptance, and we use it as our main reference point. Our work differs in three ways: it uses more recent data, it compares bots and humans explicitly, and it is built on a distributed pipeline designed for data of this size.
+    Predicting \gls{pr} outcomes has been studied before. 
+    \cite{joshi}, published a master’s thesis at Carleton University, he used GitHub data to model \gls{pr} acceptance, and we use it as our main reference point. 
+    Our work differs in three ways: it uses more recent data, it compares bots and humans explicitly, and the data origin.
+    He's is sourced from the work \cite{pr-decisions-zhang}. This dataset was composed of 96 features from 11230 software projects.
 
-    This report has four objectives:
+    This report has three objectives:
 
     \begin{itemize}
-        \item Prepare the data. Build a clean dataset from the raw event data, define the target variable, and separate human and bot activity.
-        \item Explore it. Identify which PR, repository and author characteristics are associated with merging, and how this differs between humans and bots.
-        \item Model it. Train and compare several classifiers ([decision trees, LightGBM, XGBoost, ...]) on each dataset, using evaluation metrics suited to imbalanced classes.
-        \item Interpret the results. Examine which features drive the predictions, discuss limitations, and suggest directions for future work.
+        \item Build a dataset through a Google BigQuery query, define the target variable, and separate human and bot activity.
+        \item Identify which \gls{pr}, repository and author characteristics are associated with merging, and how this differs between humans and bots.
+        \item Train and compare several classifiers (decision trees, LightGBM, XGBoost, ...) on each dataset.
     \end{itemize}
 
     \section{Thesis Organization}
@@ -78,28 +87,34 @@
     
 \chapter{Data Collection and Preparation}
     \section{Data Separation}
-    The GitHub Activity Data is a 3TB+ dataset contains a full snapshot of the content of more than 2.8 million open source GitHub repositories including more than 145 million unique commits, over 2 billion different file paths, and the contents of the latest revision for 163 million files.
+    The GitHub Activity Data is a 3TB+ dataset that contains a full snapshot of the content of more than 2.8 million open source GitHub repositories including more than 145 million commits, 
+    over 2 billion different file paths, and the contents of the latest revision for 163 million files. \citep{data}
 
     This public dataset is hosted in Google BigQuery. \url{https://console.cloud.google.com/marketplace/product/github/github-repos?project=gen-lang-client-0910815002}
 
     We selected a group of features, that can be divided into 5 sections:
 
     \begin{itemize}
-        \item Timestamps: Creation time, Closing time and its lifetime in minutes
-        \item PR size: num lines added, num lines deleted, num changed files, num commits
-        \item Text-derived: length of title and body, the content of the title and its prefix, if existent
-        \item Author: role, is admin or not, type and login name
-        \item Repo: name, language, stars, forks, open issues, size in kb, branch
-        \item Other properties known at creation: is draft or not, if is a cross fork and if mantainer can modify
+        \item Timestamps: creation time, closing time and its lifetime in minutes
+        \item \gls{pr} size: number of lines added, number of lines deleted, number of changed files and number of commits
+        \item Text-derived: length of title and body, the content of the title and its prefix
+        \item Author: role, if is admin or not, type and login name
+        \item Repo: name, language, stars, forks, open issues, size in kb, branch, if is draft or not, if is a cross fork and if mantainer can modify
     \end{itemize}
 
-    After a quick analysis, we came into realizition that some of the split Humans/Bots from the table 'opened', the 'pull\_request.user.type' atribute, even though its values are set as 'Bots' or 'User', it labels them based if the account is originated from a GitHub App (such as dependabot, renovate or github-actions).
+    After a quick analysis, we came into realizition that some of the split Humans/Bots from the \texttt{pull\_request.user.type} atribute, 
+    even though its values are set as either \texttt{Bots} or \texttt{User}, it labels them based if the account is originated from a GitHub App (such as dependabot, renovate or github-actions).
 
-    That means if someone created a user, but the opertation of this user were controlled by a bot, such as in automated processes, the dataset still captures it as normal User. The exmaple below shows how does this affect to our dataset:
+    That means if someone created a user, but the opertation of this user were controlled by a bot, such as in automated processes, the dataset still captures it as \texttt{User}. 
+    The exmaple below shows how does this affect to our dataset:
 
-    The figure~\ref{fig:uncleaned-merge-rate-decile-title-humans} shows the length of the title of the \gls{pr} sectioned in 10 bins grouped by deciles, and the merge rate of each of those bins. The dotted line represents the overall merging rate of the dataset. 
+    The figure~\ref{fig:uncleaned-merge-rate-decile-title-humans} shows the length of the title of the \gls{pr}, sectioned in 10 bins grouped by deciles, alongside the merge rate of each bin. 
+    The dotted line represents the overall merging rate of the dataset. 
 
-    We can observe that most of the starting bins have a difference of 5 characters, but between fourth and fifth bins the character difference is of only 2, so a lot of the \gls{pr}s have a length between 26 and 28. We can also see that the merge rate of that particular bin is specially low compared to all the rest. Figure~\ref{fig:uncleaned-merge-rate-decile-title-bots} displays the same graph from the Bots dataset. We can observe that in this case the first bin already starts at 29, although in this case the merge rate is over the merge rate of this dataset.
+    We can observe that most of the starting bins have a difference of 5 characters, but between fourth and fifth bins the character difference is of only 2, 
+    meaning that an important volume of the \gls{pr}s have a length between 26 and 28. It is also relevant that the merge rate of that particular bin is specially low compared to all the rest. 
+    Figure~\ref{fig:uncleaned-merge-rate-decile-title-bots} displays the same graph from the Bots dataset. 
+    We can observe that in this case the first bin already starts at 29, although in this case the merge rate is over the merge rate of this dataset.
 
     \begin{figure}[htbp]
         \centering
@@ -114,23 +129,26 @@
         \label{fig:uncleaned-merge-rate-decile-title-bots}
     \end{figure}
 
-    Uppon further inspection, \ref{tab:title-length-25-to-30-count-merge-rate} shows the merge rate and amount of samples on each of the distinct title lengths between 25 and 30. There is clearly an outlier at length 27 at +90k while all the others are slightly above +20k. The merge rate for this length is also extremely low, at 11.74\%, compared to the rest. This could indicate a title pattern or structure that a lot of \gls{pr}s follow, and that these are all unmerged.
+    Uppon further inspection, \ref{tab:title-length-25-to-30-count-merge-rate} shows the merge rate and amount of samples on each of the distinct title lengths between 25 and 30. 
+    There is clearly an outlier at length 27 at +90k while all the others are slightly above +20k. The merge rate for this length is also extremely low, at 11.74\%, compared to the rest. 
+    This could indicate a title pattern or structure that a lot of \gls{pr}s follow, and that these are all unmerged.
 
     \input{resources/tables/title-length-25-to-30-count-merge-rate.tex}
 
-    We grouped the dataframe by titles that are all 27 characters of length and counted its appearings. The top 10 are shown in the table~\ref{tab:title-27-len-top-10-count}. The table~\ref{tab:title-27-repo-names-top-10} shows the name of the top 10 most active repositories that have the title length at 27.
+    We grouped the Humans dataset filtered by titles that are 27 characters of length and counted its appearings. 
+    The top 10 are shown in the table~\ref{tab:title-27-len-top-10-count}. We can clearly see that Bot behaviour is mixed in this dataset.
+    We deepened the search a bit further and discovered that the \gls{aws} test repositories were being classified into the Human dataset, represented in table~\ref{tab:title-27-repo-names-top-10}.
 
     \input{resources/tables/title-27-len-top-10-count.tex}
 
     \input{resources/tables/title-27-repo-names-top-10.tex}
 
-    See that all of them are automated tests by different \gls{aws} repositores
-
-    Lets see now the top most active repositories in the humans dataset and its merge rates:
+    To check on the impact of this issue, and to filter out other similar automated repositories, we filtered through the top most active repositories in the Humans dataset and its merge rates:
 
     \input{resources/tables/top-active-repos-merge-rate.tex}
 
-    So aside from the 'camelia' group of repositories, Google has its testing \gls{pr}s, and \gls{aws} have another identified as 'canary' also with automated \gls{pr} tests. Some examples of repositories from \gls{aws} explaining the use of the canary deployments:
+    Big tech companies like \gls{aws} or Google maintains repositories running their automated scripts that opens dummy \gls{pr}s to scan if the integration is healthy. 
+    We collected some examples of repositories from \gls{aws} explaining the use of the canary deployments:
 
     \begin{itemize}
         \item \url{https://github.com/aws-samples/aws-codedeploy-linear-canary-deployments-blog}
@@ -138,32 +156,39 @@
         \item \url{https://github.com/aws-samples/eks-canary-deployment-stepfunction}
     \end{itemize}
 
-    To have a real understanding and difference between human and bot behaviour, we decided to move all these automated tests to the 'Bots' dataset. The criteria to select the repositories of automated test using 'User' as author type, are as follows:
+    To have a real understanding and difference between Human and Bot behaviour, we decided to move all these automated tests to the Bots dataset. 
+    The criteria to select the repositories of automated test using User as author type, are as follows:
 
     \begin{itemize}
-        \item Any that contains any of these keywords: canary, donottouch, integration-test, pullrequestscan, -probe
+        \item Contains any of these keywords: canary, donottouch, integration-test, pullrequestscan, -probe
         \item More than 400 \gls{pr}s in 2 weeks time.
         \item Having less or equal to 3 authors.
     \end{itemize}
 
     \input{resources/tables/repos_to_filter.tex}
 
-    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: Merge rates at 0.9\%-1.0\%, or at completely 0.0\%. The repositories with merge rates between 0-36\% and 0.67\%, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. To verify this statement, we compiled a file with the entire list of the repositories that could potentially be used for automation processes, with their name and branch. Table~\ref{tab:sus_file_extract} shows a small extract of this file.
+    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: Merge rates at 0.9\%-1.0\%, or at completely 0.0\%. 
+    The repositories with merge rates between 0-36\% and 0.67\%, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. 
+    To verify this statement, we compiled a file with the entire list of the repositories that could potentially be used for automation processes, with their name and branch. 
+
+    Either the repository name or the \gls{pr} title mostly confirms that those are \gls{pr} generated from automated workflows, or \gls{llm} solution pipelines.
+    We will remove them all and move them to the bots dataset. Table~\ref{tab:sus_file_extract} shows a small extract of this file.
 
     \input{resources/tables/sus_file_extract.tex}
 
-    Either the repository name or the \gls{pr} title mostly confirms that those are \gls{pr} generated from automated workflows, or \gls{llm} solution pipelines. We will remove them all and move them to the bots dataset.
+    After this redristibution, the Human dataset, composed by normal user behaviour will have a total amount of 1085451 samples, while the Bot dataset, 
+    composed by AI type of user accounts and automated workflows will be composed by 914549 samples.
 
-
-    After this redristibution, the 'humans' dataset, composed by normal user behaviour will have a total amount of 1085451 examples, while the 'bots' dataset, composed by AI type of user accounts and automated workflows will be composed by 914549 examples.
 
 
     \section{Data Visualization}
-    The table~\ref{tab:initial_data_schema} shows the schema of all features we are working with. The column 'author\_type' is the main filter to see if the \gls{pr} is originated by a normal user or bot.
+    The table~\ref{tab:initial_data_schema} shows the schema of all features we are working with. 
+    The column \texttt{author\_type} is the main filter to see if the \gls{pr} is originated by a normal User or Bot.
 
     \input{resources/tables/initial_data_schema.tex}
 
-    As the figure~\ref{fig:target-distribution-1} shows, both datasets have a similar shape, most of the outcomes sits on either merged or unclosed after 30 days. For this project, we will merge the 'unclosed after 30 days' and the non-merged '0'. The merge outcome can be seen at figure~\ref{fig:target-distribution-2}.
+    Both datasets share a similar shape, most of the outcomes sits on either merged or unclosed after 30 days. 
+    For this project, we will merge the 'unclosed after 30 days' and the non-merged '0'. The merge outcome can be seen at figure~\ref{fig:target-distribution-2}.
 
     \begin{figure}[htbp]
         \centering
@@ -178,14 +203,19 @@
         \label{fig:target-distribution-2}
     \end{figure}
 
-    There is a heavier imbalance in the bots dataset compared to the humans one, a ratio of about 2.3 to 1. Given that the minority class still has around 280000 samples it should be enough data to model without having to resample. Furthermore, in this case oversampling (like SMOTE) may bloat training time and memory on 1M rows for little or no gain, and on the other hand, undersampling throws away more than 300000 real examples unnecessarily.
+    There is a heavier imbalance in the Bot dataset compared to the Human, a ratio of about 2.3 to 1. 
+    Given that the minority class still has around 280000 samples it should be enough data to model without having to resample. 
+    Furthermore, in this case oversampling may bloat training time and memory, and on the other hand, undersampling throws away more than 300000 real examples.
 
     In conclusion, we will keep untouched the dataset samples with the possibility of weighting class weights.
 
-    The following sections showcase a more detailed understanding of each feature and its relation with the target label 'is\_merged'.
+    The following sections showcase a more detailed understanding of each feature and its relation with the target label \texttt{is\_merged}.
+
 
     \section{Time Features}
-    The query we implemented obtains all of the \gls{pr}s originated from the 15 of july, until it reaches a limit of two million. The limit was reached on the first of august. The figure~\ref{fig:pr-creation-timeline} shows a lineplot of all the \gls{pr}s created every day included on these two weeks, having the weekends (saturday and sunday) shaded with light blue.
+    The query we implemented obtains all of the \gls{pr}s originated from the 15 of july, until it reaches a limit of two million. 
+    The limit was reached on the first of august. The figure~\ref{fig:pr-creation-timeline} shows a lineplot of all the \gls{pr}s created every day included on these two weeks, 
+    having the weekends (Saturday and Sunday) shaded with light blue.
 
     \begin{figure}[htbp]
         \centering
@@ -194,8 +224,17 @@
         \label{fig:pr-creation-timeline}
     \end{figure}
 
-    Both datasets show a decline in \gls{pr} creations on Fridays and Saturdays, though the drop is sharper in the bot dataset. Overall, human activity remains more stable, whereas bot activity exhibits steeper fluctuations, including two pronounced spikes on Thursday, July 18, and Monday, July 22. These peaks may reflect higher baseline activity on Mondays and Thursdays, while the quieter second week could be explained either by scheduled maintenance/pauses in automated services toward the end of July or simply by unusually high activity during the first week. Determining the exact cause would require broader data collection and further investigation, which falls outside the scope of this project.
+    Both datasets show a decline in \gls{pr} creations on Fridays and Saturdays, though the drop is sharper in the Bot dataset. 
+    Overall, Human activity remains more stable, whereas Bot activity exhibits steeper fluctuations, including two pronounced spikes on Thursday, July 18, and Monday, July 22. 
+    These peaks may reflect higher baseline activity on Mondays and Thursdays, while the quieter second week could be explained either by scheduled maintenance/pauses in automated services 
+    toward the end of July (due to the beginning of summer vacation season approaching in Europe) or simply by unusually high activity during the first week. 
+    Determining the exact cause would require broader data collection and further investigation, which falls outside the scope of this project.
     
+    The figures~\ref{fig:pr-creation-weekday-h} and ~\ref{fig:pr-creation-weekday-b} shows the volume of \gls{pr} created per weekday and its merge rates. 
+    We can notice that overall, the Human dataset maintain a more balanced volume through the entire week, and on weekends this number deacreses.
+    Surprisingly, the \gls{pr}s created on those days tend to be merged more successfully than on average.
+    The Bot dataset have a similar behaviour, although there is a much bigger irregularity of \gls{pr} volume during weekdays.
+
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.7\textwidth]{resources/images/pr_created_weekday_humans.png}
@@ -209,7 +248,8 @@
         \label{fig:pr-creation-weekday-b}
     \end{figure}
 
-    The figures~\ref{fig:pr-creation-weekday-h} and ~\ref{fig:pr-creation-weekday-b} shows the volume of \gls{pr} created per weekday and its merge rates. We can notice that overall, the humans dataset maintain a more balanced volume through the entire week, and on weekends this number deacreses. Surprisingly, the \gls{pr}s created on those days tend to be merged more successfully than on average. The bots dataset have a similar behaviour, although there is a much bigger irregularity of \gls{pr} volume during weekdays.
+    The following figures display the ratio of opened and closed \gls{pr}s of each day. Although the opening volumes are more irregular in the Bot dataset, 
+    the closing volumes mantain a similar shape, most of the \gls{pr}s are closed immediatelly or soon after its creation, having significantly less closed during the following days.
 
     \begin{figure}[htbp]
         \centering
@@ -224,9 +264,10 @@
         \label{fig:open-vs-close-b}
     \end{figure}
 
-    The following figures display the ratio of opened and closed \gls{pr}s of each day. Although the opening volumes are more irregular in the bots dataset, the closing volumns mantain a similar shape, most of the \gls{pr}s are closed immediatelly or soon after its creation, having significantly less closed during the following days, and the bots dataset's close rate is overall almost one third lesser than the humans.
-
-    If we check the merging rate for the amount of time a \gls{pr} lives, meaning how much time passes from its creation until someone accepts or declines it, we can notice two very different shapes, as the following figures shows.
+    If we check the merging rate for the amount of time a \gls{pr} lives, meaning how much time passes from its creation until someone accepts or declines it.
+    Although the \texttt{lifetime} behaves similarly, its most of the times closed immediatelly, the merging rate depending on its life is noticeably different. 
+    Having that Human \gls{pr}s succesfully merged every time it closes with little decline when the lifetime reaches aproximatelly one week, 
+    while Bot have a much more irregular pattern depending on how much time the \gls{pr} lives.
 
     \begin{figure}[htbp]
         \centering
@@ -241,7 +282,10 @@
         \label{fig:lifetime-bots}
     \end{figure}
 
-    In the Kaplan-Meier chart (figure~\ref{fig:kaplan-meier}), we can see that within 1 minute, around 75\% of \gls{pr}s are closed on either dataset, bots tend to close a bit more at this time. The two lines cross at around 10 minutes, and from that time forward, humans dataset stays lower than the bots one. Meaning that humans tend to close more than bots when the \gls{pr} has been opened by 10 minutes.
+    The Kaplan-Meier chart shows the share of a group that hasn't had an event yet \citep{kaplan-meier}, in this case, how many \gls{pr}s have not closed. 
+    In figure~\ref{fig:kaplan-meier}, we can see that within 1 minute, around 75\% of \gls{pr}s are closed on either dataset, Bot tend to close a bit more at this time. 
+    The two lines cross at around 10 minutes, and from that time forward, Human dataset stays lower than the Bot. 
+    It does makes sense that Human need more time to revise the validity of a \gls{pr} before merging.
 
     \begin{figure}[htbp]
         \centering
@@ -251,8 +295,9 @@
     \end{figure}
 
 
+
     \section{Author Features}
-    Aside from the distinction of Bots and Normal Users, the account requesting a \gls{pr} on a given repository can be defined in 5 distinct roles.
+    Aside from the distinction of Bot and Normal User, the account requesting a \gls{pr} on a given repository can be defined in 5 distinct roles.
 
     \begin{figure}[htbp]
         \centering
@@ -261,7 +306,11 @@
         \label{fig:role-distribution}
     \end{figure}
 
-    The figures~\ref{fig:role-merge-distribution-h} and \ref{fig:role-merge-distribution-b} display the merge rate from the \gls{pr}s based on the role of its creator. This feature does not seem to affect the humans dataset as much as in the bots one. It is fairily balanced through all the the labels, except the 'None' role, where the merge rate decreases about 20\%. On the other hand, in the bots dataset, the rates differ significantly by role. Having member as the most merged (although it might be due to the low sample volume, only at 26, having only 13 successfully merged positions it at 50\%) and 'Owner' is surprisingly low with less than 10\% merge rate.
+    The figures~\ref{fig:role-merge-distribution-h} and \ref{fig:role-merge-distribution-b} display the merge rate from the \gls{pr}s based on the role of its creator. 
+    This feature does not seem to affect the Human dataset as much as in the Bot, being fairily balanced through all the the labels, except the 'None' role, 
+    where the merge rate decreases about 20\%. 
+    On the other hand, in the Bot dataset, the rates differ significantly by role. Having 'Member' as the most merged 
+    (although it might be due to the low sample volume, only at 26, only 13 successfully merged already positions it at 50\%) and 'Owner' is surprisingly low with less than 10\% merge rate.
 
     \begin{figure}[htbp]
         \centering
@@ -276,7 +325,16 @@
         \label{fig:role-merge-distribution-b}
     \end{figure}
 
-    The next section represents six different \gls{pr} shape features: \texttt{additions} (for number of added lines), \texttt{deletions} (for number of deleted lines), \texttt{changed\_files}, \texttt{commits}, \texttt{body\_length} and \texttt{title\_length}. They are represented as in quantile edges collapsed on skewed columns and \gls{ecdf}.
+    The next section studies six different \gls{pr} shape features: \texttt{additions} (for number of added lines), \texttt{deletions} (for number of deleted lines), \texttt{changed\_files}, 
+    \texttt{commits}, \texttt{body\_length} and \texttt{title\_length}. 
+    They are represented as in quantile edges collapsed on skewed columns and \gls{ecdf}.
+
+    These features are much more informative for Bot than for Human. For Human, the merge rates mostly sit between 40\% and 50\%. In \gls{ecdf}, all curves overlap. 
+    The only important characteristic to point out is that when the \texttt{body\_length} is long (+1500 words) the merge rate drops to about 22\% (half of the general merge rate).
+    And the \texttt{title\_length} feature shows a slight decrease on merge rate as its length increases. 
+    The \texttt{commits} bins can not really demonstrate anything other than two thirds or more of the \gls{pr}s are under 5 commits.
+    So for the Human dataset, \gls{pr} size features do not seem to carry important information.
+
 
     \begin{figure}[htbp]
         \centering
@@ -290,6 +348,20 @@
         \caption{Numeric Features \gls{ecdf} (Humans).}
         \label{fig:numeric-features-ecdf-humans}
     \end{figure}
+
+    In the Bot dataset, merge rates range from about 5\% to 55\%. 
+    One-commit \gls{pr}s merge at about 24\% and \gls{pr}s with 2+ commits at about 55\%. The same applies for files, 1 file about 22\%, 4+ files about 50-55\%. 
+    
+    Another interesting insight, is that in the \gls{ecdf} curves for \texttt{additions} and \texttt{deletions}, both have a very similar shape, where they overlap on small \gls{pr}s, 
+    but the unmerged ones have a heavier tail, meaning that the extreme values (in this case, values around 1000) are more probable than they would be under a standard "thin-tailed" curve 
+    like in a normal bell curve.
+    
+    In the feature of \texttt{body\_length} at the \gls{ecdf} curve, there is an increased, about 60\% of the \gls{pr} merged, at the same number of characters (about 300). 
+    In addition, that bucket merges about 55\% of the times, way above the mean merge rate of the bots dataset. 
+    This indicates the probability of some sort of template or pattern around that length of body.
+    
+    For \texttt{title\_length}, the two lines almost overlap perfectly, and the bars are quite irregular. This probably points to the existance of different templates, rather than real insight.
+
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=1\textwidth]{resources/images/numeric-features-rate-bots.png}
@@ -303,20 +375,151 @@
         \label{fig:numeric-features-ecdf-bots}
     \end{figure}
 
-    These features are much more informative for bots than for humans. Merge rates in the bots plots range from about 5\% to 55\%. For humans they mostly sit between 40\% and 50\%, with only two exceptions (long bodies and smaller \gls{pr}s). Based on these features, we can expect better model scores on bots than on humans, and expect humans to depend more on other features.
-
-    For the humans dataset, \gls{pr} size features do not seem to carry important information, all the \gls{ecdf} curves overlap, and for bars, the only important characteristic to point out is that when the \texttt{body\_length} is long (+1500 words) the merge rate drops to about 22\% (half of the general merge rate).
-    The \texttt{title\_length} feature shows a slight decrease on merge rate as its length increases. And the \texttt{commits} bins can not really demonstrate anything other than two thirds or more of the \gls{pr}s are under 5 commits.
-
-    In the bots dataset, one-commit \gls{pr}s merge at about 24\% and \gls{pr}s with 2+ commits at about 55\%. The same applies for files (1 file about 22\%, 4+ files about 50-55\%). In the \gls{ecdf}, 86\% of unmerged bot \gls{pr}s have a single commit, against 63\% of merged ones. This could mean that bot \gls{pr}s where a person has touched or updated get merged, while untouched single-commit \gls{pr}s are left to expire.
-    Another interesting insight, is that in the \gls{ecdf} curves for \texttt{additions} and \texttt{deletions}, both have a very similar shape, where they overlap on small \gls{pr}s, but the unmerged ones have a heavier tail, meaning that the extreme values (outliers far from the average, in this case, values around 1000) are more probable than they would be under a standard "thin-tailed" curve like a normal bell curve.
-    In the feature of \texttt{body\_length} at the \gls{ecdf} curve, there is an increased, about 60\% of the \gls{pr} merged at the same number of characters (about 300), this pattern hints the existence of patterns. That bucket merges about 55\% of the times, way above the mean merge rate of the bots dataset.
-    For \texttt{title\_length}, the two lines almost overlap perfectly, and the bars are quite irregular. This probably points to the existance of different templates, rather than real insight.
+    Based on these features, we can expect better model scores on Bot than on Human, and expect Human to depend more on other features.
 
 
-
-    \section{Repository Features}
     
+ 
+    \section{Repository Features}
+    This section is dedicated for features concearning the repository itself at the time of the \gls{pr} creation. 
+    This includes things like the repository's main language, the number of stars, forks, open issues, size in kb, if is a draft or not and if is a cross fork or not as well as the branch 
+    where the \gls{pr} was originated. Figures~\ref{fig:languages-distribution-humans} and ~\ref{fig:languages-distribution-bots} show the distribution of the main language of the repository.
+    
+    There is an increased variety of 100 more languages in the Human dataset compared to the Bot. Four out of the top 5 most popular languages are the same in both environments. 
+    This alone would not indicate much, but added to the next figures, where the merge rate is shown for each language, then it is important. 
+    Notice that all of the languages on the Human dataset circles around the 50\%, having only one outlier, when the Github System does not recognize the language of the files (is a Null value), 
+    is reduced at around 30\% of probability of merge.
+
+    Comparing it now to the bots dataset, 'Javascript' is the most common language. In the human dataset is the third most common, it has a merge rate of around 45\%.
+    For Bot, in the other hand, is the second to last language to be merged at aproximately only 15\%. 
+    'Typescript' which is from the same family as 'Javascript', the merge rate increases to almost 40\%. 
+
+    So again, the \texttt{language} feature can be considered again much more determinant in the Bot dataset than in the Human.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/languages-distribution-humans-1.png}
+        \caption{Languages Distribution (Humans).}
+        \label{fig:languages-distribution-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/languages-distribution-bots-1.png}
+        \caption{Languages Distribution (Bots).}
+        \label{fig:languages-distribution-bots}
+    \end{figure}
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/languages-merge-rate-humans.png}
+        \caption{Languages Merge Rate (Humans).}
+        \label{fig:languages-rate-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/languages-merge-rate-bots.png}
+        \caption{Languages Merge Rate (Bots).}
+        \label{fig:languages-rate-bots}
+    \end{figure}
+
+    Since the variety of \texttt{languages} is too high, we will reduce it to the top 30 most frequent, and group all the ramining in a '\texttt{Other}' class. 
+    As shown in table~\ref{tab:lang_coverage}, the top 30 languages already covers almost all data (99.8\%).
+
+    \input{resources/tables/languages_coverage.tex}
+
+    %%%%%%%%%%%%%%%%%%%%%5 AQUI
+    The following plots resume the behaviour of the number of stars, forks open issues and the size of the given repository at \gls{pr} creation time.
+    The first the top line plots show the overall merge rate of the entire dataset (dotted line), and the merge rate of each bin. 
+    
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/repo-feats-merge-humans.png}
+        \caption{Repository Numeric Features and  Merge Rate (Humans).}
+        \label{fig:repo-feats-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{resources/images/repo-feats-merge-bots.png}
+        \caption{Repository Numeric Features and  Merge Rate (Bots).}
+        \label{fig:repo-feats-bots}
+    \end{figure}
+    
+    The painted area displays the error margin using the standard error formula for a proportion combined with a Z-score multiplier for a 95\% confidence interval. The formula is as follows:
+
+    \[
+    x_{\text{err}} = 196 \times \sqrt{\frac{p(1 - p)}{n}}
+    \]
+
+    It finds the fraction of \gls{pr}s that were merged, calculates its binomial variance and converts it into the standard error with the square root.
+
+    Then, the bottom bar chart shows absolute volume.
+
+
+
+    Branches in GitHub let you develop features, fix bugs or experiment within a contained area of the repository. Based on this, we can hipothesize that some branch names could have a higher merge rate. For example, a branch from \texttt{main} should probably have a higher merge rate than a \texttt{test} branch, since it has a higher risk and developers would usually have checked more carefully before creating the \gls{pr}.
+
+    Athough there are a few branch name that are commonly used through all developers, it is still a feature that everyone can name as they wish, so our datasets contains a wide number of different branch names. In the humans dataset, there are 36439 different names, and 9368 in the bots dataset. Many of these are targeting the same developement process but with different naming, such as \texttt{dev}, \texttt{devel}, \texttt{develop} and \texttt{developement} all should fall under the same category. That is why we selected some of the most conventional branches and grouped them all within those categories, having 'other' as a fallback. The distribution is shown in the figures~\ref{fig:branch-dist-2-h} and \ref{fig:branch-dist-2-b}. Notice that \texttt{main} and \texttt{master} could be under the same category, but since both of them are already large, we decided to keep them separated.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/branch-distribution-humans-2.png}
+        \caption{Branch Distribution Reduced (Humans).}
+        \label{fig:branch-dist-2-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/branch-distribution-bots-2.png}
+        \caption{Branch Distribution Reduced (Bots).}
+        \label{fig:branch-dist-2-b}
+    \end{figure}
+
+    Comparing the merge rate for each branch, all of the branches from the human dataset merge on rates beween 40\% and 50\%, except \texttt{master}, it is quite noticeable since one could easily suppose \texttt{main} and \texttt{master} to behave similary, just like on the bots dataset. 
+
+    On this second dataset, it is even more remarcable the branch \texttt{feature}, with a low mergin rate of about 10\%.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/branch-merge-h.png}
+        \caption{Branch Merge Rate (Humans).}
+        \label{fig:branch-merge-h}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/branch-merge-b.png}
+        \caption{Branch Merge Rate (Bots).}
+        \label{fig:branch-merge-b}
+    \end{figure}
+
+
+    There are 3 binary features for the repository features from the data we extracted:
+
+    \begin{itemize}
+        \item If the data is a \texttt{draft} or not. A draft \gls{pr} is an explicit statement that the work is unfinished or not yet meant for review. So if this is a positive feature, it would highly indicate a non-merged outcome.
+        \item If the \gls{pr} is from a \texttt{fork} or not. If it is from a cross fork, that would indicate that the author of the \gls{pr} is not a maintainer or member of the team, and so the owners of the repository would probably have to review the contents more carefully. We expect that when it is cross fork, the merging rate would also decrease. But as shown on table~\ref{tab:flag_merge}, on the bots dataset this is reversed. The cross forked \gls{pr}s have a higher merging rate. 
+        \item The feature \texttt{maintainer\_can\_modify} is an option regarding if a maintainer can push fixes to the contributor's branch. When creating a \gls{pr} from the web interface, the default option is ON, and when it is created through an \gls{api}, the default is usually OFF, that could be the reason why on the bots dataset, 99.2\% are labeled as \texttt{0}. 
+    \end{itemize}
+
+    \input{resources/tables/binary-fatures.tex}
+
+
+
+    \section{Text Derived Features}
+
+    A good practice for developers is to use a prefix on the titles, since it facilitates text/search and is a useful visual hint when scanning a long list of issues. But the same issue with brnach names arises, it is a fully open and customable text, so there are too many distinct prefixes for a model to train (19557 on the humans dataset and 1442 on the bots dataset. Notice the huge difference between the two datasets, it strenghtens the fact that human behaviour is usually lot more variant while bots usually follows some sort of patterns). We reduced the amount of prefixes by merging by categories, for example 'chore(deps)' and 'chore(main)' will all fall into the same 'chore' label. And grouped the remaining into 'other'.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/prefix-humans-2.png}
+        \caption{Title Prefix Distribution Reduced (Humans).}
+        \label{fig:prefix-h-2}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/prefix-bots-2.png}
+        \caption{Title Prefix Distribution Reduced (Bots).}
+        \label{fig:prefix-b-2}
+    \end{figure}
+
 \chapter{Evaluation and Results}
 
 \chapter{Conclusion and Future Work}

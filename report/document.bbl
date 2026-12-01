@@ -1,8 +1,33 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{5}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[GitHub()]{data}
+GitHub.
+\newblock Github activity data.
+\newblock URL \url{https://console.cloud.google.com/marketplace/product/github/github-repos?project=gen-lang-client-0910815002}.
+
+\bibitem[Golzadeh et~al.(2021)Golzadeh, Decan, Constantinou, and Mens]{pr-issue-comments}
+Mehdi Golzadeh, Alexandre Decan, Eleni Constantinou, and Tom Mens.
+\newblock Identifying bot activity in github pull request and issue comments, 2021.
+\newblock URL \url{https://ieeexplore.ieee.org/document/9474384}.
+
+\bibitem[Parmer(2026)]{kaplan-meier}
+Chris Parmer.
+\newblock Kaplan-meier curves - a complete guide, 2026.
+\newblock URL \url{https://plotly.com/blog/kaplan-meier-curve-guide/}.
+
+\bibitem[{Rinkesh Joshi}(2023)]{joshi}
+{Rinkesh Joshi}.
+\newblock {Reinforcement Learning for GitHub Pull Request Predictions}: Analyzing development dynamics, 2023.
+\newblock URL \url{https://carleton.scholaris.ca/items/716d75dd-bbc0-4847-a010-ff74fa9f3fb0}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Yu, Gousios, and Rastogi]{pr-decisions-zhang}
+Xunhui Zhang, Yue Yu, Georgios Gousios, and Ayushi Rastogi.
+\newblock {Pull Request Decisions Explained}: An empirical overview, 2023.
+\newblock URL \url{https://ieeexplore.ieee.org/abstract/document/9749844}.
 
 \end{thebibliography}

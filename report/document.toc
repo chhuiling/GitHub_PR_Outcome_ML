@@ -9,7 +9,9 @@
 \contentsline {section}{\numberline {2.2}Data Visualization}{8}{section.11}%
 \contentsline {section}{\numberline {2.3}Time Features}{11}{section.14}%
 \contentsline {section}{\numberline {2.4}Author Features}{14}{section.23}%
-\contentsline {chapter}{\numberline {3}Evaluation and Results}{19}{chapter.31}%
-\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{20}{chapter.32}%
-\contentsline {chapter}{BIBLIOGRAPHY}{21}{section*.33}%
+\contentsline {section}{\numberline {2.5}Repository Features}{19}{section.31}%
+\contentsline {section}{\numberline {2.6}Text Derived Features}{24}{section.42}%
+\contentsline {chapter}{\numberline {3}Evaluation and Results}{26}{chapter.45}%
+\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{27}{chapter.46}%
+\contentsline {chapter}{BIBLIOGRAPHY}{28}{section*.47}%
 \setcounter {tocdepth}{0}
