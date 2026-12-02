@@ -1,15 +1,29 @@
 \babel@toc {american}{}\relax 
 \contentsline {chapter}{ABSTRACT}{ii}{chapter*.1}%
-\contentsline {chapter}{LIST OF ABBREVIATIONS}{iv}{section*.2}%
-\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.4}%
-\contentsline {section}{\numberline {1.1}Motivation and Objective}{1}{section.5}%
-\contentsline {section}{\numberline {1.2}Thesis Organization}{2}{section.6}%
-\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{3}{chapter.7}%
-\contentsline {section}{\numberline {2.1}Data Separation}{3}{section.8}%
-\contentsline {section}{\numberline {2.2}Data Visualization}{8}{section.11}%
-\contentsline {section}{\numberline {2.3}Time Features}{11}{section.14}%
-\contentsline {section}{\numberline {2.4}Author Features}{14}{section.23}%
-\contentsline {chapter}{\numberline {3}Evaluation and Results}{19}{chapter.31}%
-\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{20}{chapter.32}%
-\contentsline {chapter}{BIBLIOGRAPHY}{21}{section*.33}%
+\contentsline {chapter}{LIST OF TABLES}{v}{section*.2}%
+\contentsline {chapter}{LIST OF ILLUSTRATIONS}{vi}{section*.3}%
+\contentsline {chapter}{LIST OF ABBREVIATIONS}{vii}{section*.4}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.6}%
+\contentsline {section}{\numberline {1.1}Motivation and Objective}{1}{section.7}%
+\contentsline {section}{\numberline {1.2}Thesis Organization}{2}{section.8}%
+\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{3}{chapter.9}%
+\contentsline {section}{\numberline {2.1}General Overview}{3}{section.10}%
+\contentsline {section}{\numberline {2.2}Data Understanding}{3}{section.11}%
+\contentsline {section}{\numberline {2.3}Timestamp Features}{5}{section.14}%
+\contentsline {section}{\numberline {2.4}Author Features}{6}{section.18}%
+\contentsline {section}{\numberline {2.5}Repository and \gls {pr} Features at Creation Time}{7}{section.22}%
+\contentsline {section}{\numberline {2.6}Text Derived Features}{12}{section.31}%
+\contentsline {section}{\numberline {2.7}\gls {pr} Size Features}{14}{section.36}%
+\contentsline {chapter}{\numberline {3}Evaluation and Results}{17}{chapter.39}%
+\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{18}{chapter.40}%
+\renewcommand {\cftchappresnum }{APPENDIX }
+\setcounter {tocdepth}{0}
+\contentsline {chapter}{\numberline {A}Dataset Overview}{19}{chapter.41}%
+\contentsline {chapter}{\numberline {B}Misclassified Automated Repositories}{21}{chapter.42}%
+\contentsline {chapter}{\numberline {C}Time Until Closing}{28}{chapter.45}%
+\contentsline {chapter}{\numberline {D}Supplementary Distribution Figures}{31}{chapter.51}%
+\contentsline {section}{\numberline {D.1}ECDF of the PR Shape Features}{31}{section.52}%
+\contentsline {section}{\numberline {D.2}Language Distribution}{31}{section.55}%
+\contentsline {chapter}{GLOSSARY OF TERMS}{33}{section*.58}%
+\contentsline {chapter}{BIBLIOGRAPHY}{35}{section*.60}%
 \setcounter {tocdepth}{0}

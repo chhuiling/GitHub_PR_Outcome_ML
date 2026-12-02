@@ -1,0 +1,80 @@
+\chapter{Misclassified Automated Repositories}
+\label{app:misclassified}
+
+This appendix shows the analysis that revealed that part of the \gls{pr}s labelled as \texttt{User} came from automated repositories. The criteria used to move them to the Bots dataset and the resulting size of each dataset are described in the Data Separation section of the main text.
+
+    \review[CHANGE]{Paragraphs, figures and tables of this appendix were moved from the Data Separation section without changes beyond spelling. Only the introductory paragraph above is new.}
+
+    The figure~\ref{fig:uncleaned-merge-rate-decile-title-humans} shows the length of the title of the \gls{pr}, sectioned in 10 bins grouped by \glspl{decile}, alongside the merge rate of each bin. 
+    The dotted line represents the overall merging rate of the dataset. 
+
+    We can observe that most of the starting bins have a difference of 5 characters, but between fourth and fifth bins the character difference is of only 2, 
+    meaning that an important volume of the \gls{pr}s have a length between 26 and 28. It is also relevant that the merge rate of that particular bin is especially low compared to all the rest. 
+    Figure~\ref{fig:uncleaned-merge-rate-decile-title-bots} displays the same graph from the Bots dataset. 
+    We can observe that in this case the first bin already starts at 29, although in this case the merge rate is over the merge rate of this dataset.
+
+    \review[CHECK]{``The first bin already starts at 29'': a decile bin is labelled with its upper edge, so a bin labelled 29 ends at 29 and does not start there. Also check that ``between 26 and 28'' (Humans) agrees with the outlier at length 27 reported below.}
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/uncleaned-merge-rate-decile-title-humans.png}
+        \caption{Overall Merge Rate vs Title Length Decile (Humans).}
+        \label{fig:uncleaned-merge-rate-decile-title-humans}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\textwidth]{resources/images/uncleaned-merge-rate-decile-title-bots.png}
+        \caption{Overall Merge Rate vs Title Length Decile (Bots).}
+        \label{fig:uncleaned-merge-rate-decile-title-bots}
+    \end{figure}
+    Upon further inspection, table~\ref{tab:title-length-25-to-30-count-merge-rate} shows the merge rate and amount of samples on each of the distinct title lengths between 25 and 30. 
+    There is clearly an outlier at length 27 at +90k while all the others are slightly above +20k. The merge rate for this length is also extremely low, at 11.74\%, compared to the rest. 
+    This could indicate a title pattern or structure that a lot of \gls{pr}s follow, and that these are all unmerged.
+    \input{resources/tables/title-length-25-to-30-count-merge-rate.tex}
+    We grouped the Humans dataset filtered by titles that are 27 characters of length and counted its appearances. 
+    The top 10 are shown in the table~\ref{tab:title-27-len-top-10-count}. We can clearly see that Bot behaviour is mixed in this dataset.
+    We deepened the search a bit further and discovered that the \gls{aws} test repositories were being classified into the Human dataset, represented in table~\ref{tab:title-27-repo-names-top-10}.
+    \input{resources/tables/title-27-len-top-10-count.tex}
+
+    \input{resources/tables/title-27-repo-names-top-10.tex}
+    To check on the impact of this issue, and to filter out other similar automated repositories, we filtered through the top most active repositories in the Humans dataset and its merge rates:
+
+    \input{resources/tables/top-active-repos-merge-rate.tex}
+
+    Big tech companies like \gls{aws} or Google maintains repositories running their automated scripts that opens dummy \gls{pr}s to scan if the integration is healthy. 
+    We collected some examples of repositories from \gls{aws} explaining the use of the canary deployments:
+
+    \begin{itemize}
+        \item \url{https://github.com/aws-samples/aws-codedeploy-linear-canary-deployments-blog}
+        \item \url{https://github.com/aws-samples/aws-lambda-deploy}
+        \item \url{https://github.com/aws-samples/eks-canary-deployment-stepfunction}
+    \end{itemize}
+
+    \review[CHECK]{The sentence about AWS and Google needs a source: the three links are sample repositories that explain canary deployments, but they do not show that the repositories found in the data belong to those companies or what their scripts do. Cite documentation for that claim or soften it.}
+
+    \input{resources/tables/sus_file_extract.tex}
+
+    To have a real understanding and difference between Human and Bot behaviour, we decided to move all these automated tests to the Bots dataset. 
+    The criteria to select the repositories of automated test using User as author type, are as follows:
+
+    \begin{itemize}
+        \item Contains any of these keywords: canary, donottouch, integration-test, pullrequestscan, -probe (these will be automatically moved).
+        \item More than 400 \gls{pr}s in 2 weeks time while having less or equal to 3 authors (these will be reviwed manually).
+    \end{itemize}
+
+    \review[INCOHERENT]{ and that manual review is not mentioned. (3) Five single-author repositories with varied titles (\texttt{WSG23/yosai\_intel\_dashboard\_fresh}, \texttt{BP-H/superNova\_2177}, \texttt{ClubBoss/Poker\_Analyzer}, \texttt{dvaitam/codeforces}, \texttt{mochilang/mochi}) were moved because of their volume and suspected AI-agent activity, which is a judgement call that should be stated and justified.}
+
+    \input{resources/tables/repos_to_filter.tex}
+
+    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: \Glspl{mergerate} at 0.9\%-1.0\%, or at completely 0.0\%. 
+    The repositories with merge rates between 0-36\% and 0.67\%, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. 
+
+    \review[INCOHERENT]{The merge rates in this paragraph mix units and definitions: ``0.9\%-1.0\%'' and ``0.67\%'' look like fractions (0.9 to 1.0 and 0.67) written with a percent sign, and ``0-36\%'' leaves out the repositories at around 45\% and 68\%. Also, the rates of the first table (most active repositories) count unresolved PRs as not merged, whereas a rate computed only over resolved PRs gives about 100\% for repositories such as \texttt{Him7n/k8\_s} (32\% under the target definition). Say which definition each table uses and keep one unit.}
+
+    To verify this statement, we compiled a file with the entire list of the repositories that could potentially be used for automation processes, with their name and branch. 
+
+    Either the repository name or the \gls{pr} title mostly confirms that those are \gls{pr} generated from automated workflows, or \gls{llm} solution pipelines.
+    We will remove them all and move them to the bots dataset. Table~\ref{tab:sus_file_extract}, in Appendix~\ref{app:misclassified}, shows a small extract of this file.
+
+
+    \review[CHECK]{``AI type of user accounts and automated workflows'' is not how the Bots dataset was defined (GitHub Apps plus the automated repositories above); consider ``accounts registered as bots and automated workflows''. After this reclassification \texttt{author\_type} no longer tells which dataset a PR belongs to (the moved PRs are still \texttt{User}), so the sentence about \texttt{author\_type} in the next section needs updating, and it is worth keeping an explicit dataset flag.}
