@@ -71,6 +71,21 @@
 \settowidth{\mylen}{\cftchappresnum \cftchapaftersnum} % Extra space
 \addtolength{\cftchapnumwidth}{\mylen} % Add the extra space
 
+% LIST OF GLOSSARY TERMS
+\newcommand{\makeglossaryofterms}{%
+  \clearpage
+  \titleformat{\chapter}[hang]{\large\centering}{\thechapter}{0pt}{}%
+  \titlespacing*{\chapter}{0pt}{-33pt}{20pt}%
+  \begin{singlespacing}
+  \printunsrtglossary[
+    type=main,
+    title={GLOSSARY OF TERMS},
+    style=alignedabbrev,
+    nonumberlist
+  ]
+  \end{singlespacing}
+  \clearpage
+}
 
 % LIST OF ABBREVIATIONS
 \newglossarystyle{alignedabbrev}{%

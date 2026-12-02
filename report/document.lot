@@ -1,0 +1,18 @@
+\babel@toc {american}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Top Programming Language Coverage and Minimum \gls {pr} Thresholds by Author Type}}{9}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Merge Rate by Binary \gls {pr} Flags and Author Type}}{12}{table.2.2}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Github Actions Dataset Overview}}{19}{table.1.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Title Length Count (Between 25 and 30) and its Merge Rate}}{23}{table.2.1}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Title Length Counts at 27}}{23}{table.2.2}%
+\contentsline {table}{\numberline {B.3}{\ignorespaces Repo Name and its number of PRs (Filtered by length of title 27), top 10}}{23}{table.2.3}%
+\contentsline {table}{\numberline {B.4}{\ignorespaces Top 20 Most Active Repositories and Merge Rate (Humans)}}{24}{table.2.4}%
+\contentsline {table}{\numberline {B.5}{\ignorespaces Data from 'flagged as probably automated' repositories}}{25}{table.2.5}%
+\contentsline {table}{\numberline {B.6}{\ignorespaces Repository Statistics (Filtered by +400 \gls {pr} and <=3 authors)}}{25}{table.2.6}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
