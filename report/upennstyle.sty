@@ -60,6 +60,18 @@
 \renewcommand{\cftaftertoctitle}{\hfill}
 \renewcommand{\cftaftertoctitleskip}{21pt} % Vertical space below title
 
+% LIST OF FIGURES TITLE
+\renewcommand{\cftbeforeloftitleskip}{-21pt} % Vertical space above title
+\renewcommand{\cftloftitlefont}{\large}
+\addto\captionsamerican{\renewcommand{\listfigurename}{\hfill LIST OF ILLUSTRATIONS \hfill}}
+\renewcommand{\cftafterloftitleskip}{21pt} % Vertical space below title
+
+% LIST OF TABLES TITLE
+\renewcommand{\cftbeforelottitleskip}{-21pt} % Vertical space above title
+\renewcommand{\cftlottitlefont}{\large}
+\addto\captionsamerican{\renewcommand{\listtablename}{\hfill LIST OF TABLES \hfill}}
+\renewcommand{\cftafterlottitleskip}{21pt} % Vertical space below title
+
 % TOC ENTRIES
 \setcounter{tocdepth}{1} % Only show chapters and sections in ToC
 \renewcommand{\cftchapfont}{\upshape}

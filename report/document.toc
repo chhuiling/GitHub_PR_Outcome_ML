@@ -6,24 +6,29 @@
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.6}%
 \contentsline {section}{\numberline {1.1}Motivation and Objective}{1}{section.7}%
 \contentsline {section}{\numberline {1.2}Thesis Organization}{2}{section.8}%
-\contentsline {chapter}{\numberline {2}Data Collection and Preparation}{3}{chapter.9}%
+\contentsline {chapter}{\numberline {2}Data Collection and Understanding}{3}{chapter.9}%
 \contentsline {section}{\numberline {2.1}General Overview}{3}{section.10}%
 \contentsline {section}{\numberline {2.2}Data Understanding}{3}{section.11}%
-\contentsline {section}{\numberline {2.3}Timestamp Features}{5}{section.14}%
-\contentsline {section}{\numberline {2.4}Author Features}{6}{section.18}%
-\contentsline {section}{\numberline {2.5}Repository and \gls {pr} Features at Creation Time}{7}{section.22}%
-\contentsline {section}{\numberline {2.6}Text Derived Features}{12}{section.31}%
-\contentsline {section}{\numberline {2.7}\gls {pr} Size Features}{14}{section.36}%
-\contentsline {chapter}{\numberline {3}Evaluation and Results}{17}{chapter.39}%
-\contentsline {chapter}{\numberline {4}Conclusion and Future Work}{18}{chapter.40}%
+\contentsline {chapter}{\numberline {3}Data Preparation and Split}{6}{chapter.14}%
+\contentsline {section}{\numberline {3.1}Data Split Strategy}{6}{section.15}%
+\contentsline {chapter}{\numberline {4}Models}{8}{chapter.16}%
+\contentsline {section}{\numberline {4.1}Logistic Regression}{8}{section.17}%
+\contentsline {section}{\numberline {4.2}Decision Tree}{8}{section.18}%
+\contentsline {section}{\numberline {4.3}Random Forest}{8}{section.19}%
+\contentsline {section}{\numberline {4.4}XGBoost}{8}{section.20}%
+\contentsline {chapter}{\numberline {5}Evaluation and Results}{9}{chapter.21}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{10}{chapter.22}%
 \renewcommand {\cftchappresnum }{APPENDIX }
 \setcounter {tocdepth}{0}
-\contentsline {chapter}{\numberline {A}Dataset Overview}{19}{chapter.41}%
-\contentsline {chapter}{\numberline {B}Misclassified Automated Repositories}{21}{chapter.42}%
-\contentsline {chapter}{\numberline {C}Time Until Closing}{28}{chapter.45}%
-\contentsline {chapter}{\numberline {D}Supplementary Distribution Figures}{31}{chapter.51}%
-\contentsline {section}{\numberline {D.1}ECDF of the PR Shape Features}{31}{section.52}%
-\contentsline {section}{\numberline {D.2}Language Distribution}{31}{section.55}%
-\contentsline {chapter}{GLOSSARY OF TERMS}{33}{section*.58}%
-\contentsline {chapter}{BIBLIOGRAPHY}{35}{section*.60}%
+\contentsline {chapter}{\numberline {A}Dataset Overview}{11}{chapter.23}%
+\contentsline {chapter}{\numberline {B}Misclassified Automated Repositories}{13}{chapter.24}%
+\contentsline {section}{\numberline {B.1}Misclassified Selection Criteria}{16}{section.27}%
+\contentsline {chapter}{\numberline {C}Exploratory Data Analysis}{18}{chapter.28}%
+\contentsline {section}{\numberline {C.1}Timestamp Features}{18}{section.29}%
+\contentsline {section}{\numberline {C.2}Author Features}{21}{section.38}%
+\contentsline {section}{\numberline {C.3}Repository and \gls {pr} Features at Creation Time}{23}{section.42}%
+\contentsline {section}{\numberline {C.4}Text Derived Features}{29}{section.53}%
+\contentsline {section}{\numberline {C.5}\gls {pr} Size Features}{30}{section.58}%
+\contentsline {chapter}{GLOSSARY OF TERMS}{34}{section*.63}%
+\contentsline {chapter}{BIBLIOGRAPHY}{36}{section*.65}%
 \setcounter {tocdepth}{0}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.24)  2 DEC 2026 10:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.24)  3 DEC 2026 14:12
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -859,138 +859,33 @@ Chapter 1.
 
 ] [2{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 Chapter 2.
-<resources/images/target_distribution_1.png, id=268, 977.8131pt x 359.9046pt>
+<resources/images/target_distribution_1.png, id=277, 977.8131pt x 359.9046pt>
 File: resources/images/target_distribution_1.png Graphic file (type png)
 <use resources/images/target_distribution_1.png>
-Package pdftex.def Info: resources/images/target_distribution_1.png  used on input line 129.
+Package pdftex.def Info: resources/images/target_distribution_1.png  used on input line 128.
 (pdftex.def)             Requested size: 328.82707pt x 121.03146pt.
-<resources/images/target_distribution_2.png, id=270, 867.9627pt x 359.9046pt>
+<resources/images/target_distribution_2.png, id=279, 867.9627pt x 359.9046pt>
 File: resources/images/target_distribution_2.png Graphic file (type png)
 <use resources/images/target_distribution_2.png>
-Package pdftex.def Info: resources/images/target_distribution_2.png  used on input line 135.
+Package pdftex.def Info: resources/images/target_distribution_2.png  used on input line 134.
 (pdftex.def)             Requested size: 328.82707pt x 136.3478pt.
 [3
 
-] [4 <./resources/images/target_distribution_1.png> <./resources/images/target_distribution_2.png>]
-<resources/images/pr_creation_timeline.png, id=300, 746.5491pt x 338.9463pt>
-File: resources/images/pr_creation_timeline.png Graphic file (type png)
-<use resources/images/pr_creation_timeline.png>
-Package pdftex.def Info: resources/images/pr_creation_timeline.png  used on input line 160.
-(pdftex.def)             Requested size: 328.82707pt x 149.29199pt.
- [5 <./resources/images/pr_creation_timeline.png>]
-<resources/images/pr_created_weekday_humans.png, id=315, 908.4339pt x 325.215pt>
-File: resources/images/pr_created_weekday_humans.png Graphic file (type png)
-<use resources/images/pr_created_weekday_humans.png>
-Package pdftex.def Info: resources/images/pr_created_weekday_humans.png  used on input line 178.
-(pdftex.def)             Requested size: 328.82707pt x 117.71745pt.
-<resources/images/pr_created_weekday_bots.png, id=318, 908.4339pt x 325.215pt>
-File: resources/images/pr_created_weekday_bots.png Graphic file (type png)
-<use resources/images/pr_created_weekday_bots.png>
-Package pdftex.def Info: resources/images/pr_created_weekday_bots.png  used on input line 184.
-(pdftex.def)             Requested size: 328.82707pt x 117.71745pt.
-<resources/images/author-role-distributions.png, id=326, 945.2916pt x 359.9046pt>
-File: resources/images/author-role-distributions.png Graphic file (type png)
-<use resources/images/author-role-distributions.png>
-Package pdftex.def Info: resources/images/author-role-distributions.png  used on input line 198.
-(pdftex.def)             Requested size: 328.82707pt x 125.19417pt.
- [6 <./resources/images/pr_created_weekday_humans.png> <./resources/images/pr_created_weekday_bots.png>]
-<resources/images/role-merge-distribution-humans.png, id=337, 955.4094pt x 338.9463pt>
-File: resources/images/role-merge-distribution-humans.png Graphic file (type png)
-<use resources/images/role-merge-distribution-humans.png>
-Package pdftex.def Info: resources/images/role-merge-distribution-humans.png  used on input line 211.
-(pdftex.def)             Requested size: 328.82707pt x 116.65215pt.
-<resources/images/role-merge-distribution-bots.png, id=338, 955.4094pt x 338.9463pt>
-File: resources/images/role-merge-distribution-bots.png Graphic file (type png)
-<use resources/images/role-merge-distribution-bots.png>
-Package pdftex.def Info: resources/images/role-merge-distribution-bots.png  used on input line 217.
-(pdftex.def)             Requested size: 328.82707pt x 116.65215pt.
- [7 <./resources/images/author-role-distributions.png> <./resources/images/role-merge-distribution-humans.png> <./resources/images/role-merge-distribution-bots.png>]
-<resources/images/languages-merge-rate-humans.png, id=352, 935.1738pt x 338.9463pt>
-File: resources/images/languages-merge-rate-humans.png Graphic file (type png)
-<use resources/images/languages-merge-rate-humans.png>
-Package pdftex.def Info: resources/images/languages-merge-rate-humans.png  used on input line 245.
-(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
-<resources/images/languages-merge-rate-bots.png, id=353, 935.1738pt x 338.9463pt>
-File: resources/images/languages-merge-rate-bots.png Graphic file (type png)
-<use resources/images/languages-merge-rate-bots.png>
-Package pdftex.def Info: resources/images/languages-merge-rate-bots.png  used on input line 251.
-(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
- (./resources/tables/languages_coverage.tex [8 <./resources/images/languages-merge-rate-humans.png>])
-<resources/images/repo-feats-merge-humans.png, id=364, 1173.6648pt x 483.4863pt>
-File: resources/images/repo-feats-merge-humans.png Graphic file (type png)
-<use resources/images/repo-feats-merge-humans.png>
-Package pdftex.def Info: resources/images/repo-feats-merge-humans.png  used on input line 267.
-(pdftex.def)             Requested size: 469.75502pt x 193.50912pt.
-<resources/images/repo-feats-merge-bots.png, id=365, 1173.6648pt x 483.4863pt>
-File: resources/images/repo-feats-merge-bots.png Graphic file (type png)
-<use resources/images/repo-feats-merge-bots.png>
-Package pdftex.def Info: resources/images/repo-feats-merge-bots.png  used on input line 273.
-(pdftex.def)             Requested size: 469.75502pt x 193.50912pt.
-
-Overfull \vbox (146.09984pt too high) has occurred while \output is active []
-
- [9 <./resources/images/languages-merge-rate-bots.png> <./resources/images/repo-feats-merge-humans.png>]
-<resources/images/branch-distribution-humans-2.png, id=388, 929.3922pt x 338.9463pt>
-File: resources/images/branch-distribution-humans-2.png Graphic file (type png)
-<use resources/images/branch-distribution-humans-2.png>
-Package pdftex.def Info: resources/images/branch-distribution-humans-2.png  used on input line 306.
-(pdftex.def)             Requested size: 328.82707pt x 119.92078pt.
-<resources/images/branch-distribution-bots-2.png, id=389, 929.3922pt x 338.9463pt>
-File: resources/images/branch-distribution-bots-2.png Graphic file (type png)
-<use resources/images/branch-distribution-bots-2.png>
-Package pdftex.def Info: resources/images/branch-distribution-bots-2.png  used on input line 312.
-(pdftex.def)             Requested size: 328.82707pt x 119.92078pt.
- [10 <./resources/images/repo-feats-merge-bots.png>]
-<resources/images/branch-merge-h.png, id=395, 938.7873pt x 338.9463pt>
-File: resources/images/branch-merge-h.png Graphic file (type png)
-<use resources/images/branch-merge-h.png>
-Package pdftex.def Info: resources/images/branch-merge-h.png  used on input line 324.
-(pdftex.def)             Requested size: 328.82707pt x 118.7209pt.
-<resources/images/branch-merge-b.png, id=396, 938.7873pt x 338.9463pt>
-File: resources/images/branch-merge-b.png Graphic file (type png)
-<use resources/images/branch-merge-b.png>
-Package pdftex.def Info: resources/images/branch-merge-b.png  used on input line 330.
-(pdftex.def)             Requested size: 328.82707pt x 118.7209pt.
- [11 <./resources/images/branch-distribution-humans-2.png> <./resources/images/branch-distribution-bots-2.png> <./resources/images/branch-merge-h.png>] (./resources/tables/binary-fatures.tex) [12 <./resources/images/branch-merge-b.png>]
-<resources/images/prefix-humans-2.png, id=430, 901.9296pt x 338.9463pt>
-File: resources/images/prefix-humans-2.png Graphic file (type png)
-<use resources/images/prefix-humans-2.png>
-Package pdftex.def Info: resources/images/prefix-humans-2.png  used on input line 364.
-(pdftex.def)             Requested size: 328.82707pt x 123.57214pt.
-<resources/images/prefix-bots-2.png, id=431, 906.2658pt x 338.9463pt>
-File: resources/images/prefix-bots-2.png Graphic file (type png)
-<use resources/images/prefix-bots-2.png>
-Package pdftex.def Info: resources/images/prefix-bots-2.png  used on input line 370.
-(pdftex.def)             Requested size: 328.82707pt x 122.98254pt.
-<resources/images/prefix-merge-h.png, id=434, 935.1738pt x 338.9463pt>
-File: resources/images/prefix-merge-h.png Graphic file (type png)
-<use resources/images/prefix-merge-h.png>
-Package pdftex.def Info: resources/images/prefix-merge-h.png  used on input line 380.
-(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
-<resources/images/prefix-merge-b.png, id=435, 935.1738pt x 338.9463pt>
-File: resources/images/prefix-merge-b.png Graphic file (type png)
-<use resources/images/prefix-merge-b.png>
-Package pdftex.def Info: resources/images/prefix-merge-b.png  used on input line 386.
-(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
- [13 <./resources/images/prefix-humans-2.png> <./resources/images/prefix-bots-2.png>]
-<resources/images/numeric-features-rate-humans.png, id=447, 1449.0135pt x 688.0104pt>
-File: resources/images/numeric-features-rate-humans.png Graphic file (type png)
-<use resources/images/numeric-features-rate-humans.png>
-Package pdftex.def Info: resources/images/numeric-features-rate-humans.png  used on input line 405.
-(pdftex.def)             Requested size: 469.75502pt x 223.04433pt.
- [14 <./resources/images/prefix-merge-h.png> <./resources/images/prefix-merge-b.png>]
-<resources/images/numeric-features-rate-bots.png, id=462, 1449.0135pt x 688.0104pt>
-File: resources/images/numeric-features-rate-bots.png Graphic file (type png)
-<use resources/images/numeric-features-rate-bots.png>
-Package pdftex.def Info: resources/images/numeric-features-rate-bots.png  used on input line 424.
-(pdftex.def)             Requested size: 469.75502pt x 223.04433pt.
- [15 <./resources/images/numeric-features-rate-humans.png>] [16 <./resources/images/numeric-features-rate-bots.png>]
+] [4 <./resources/images/target_distribution_1.png> <./resources/images/target_distribution_2.png>] [5]
 Chapter 3.
-[17
+[6
+
+] (./resources/tables/splits_samples.tex) [7]
+Chapter 4.
+[8
 
 ]
-Chapter 4.
-(./appendix/appendix-a-data-overview.tex [18
+Chapter 5.
+[9
+
+]
+Chapter 6.
+(./appendix/appendix-a-data-overview.tex [10
 
 ]
 Chapter A.
@@ -1000,38 +895,23 @@ Overfull \hbox (8.64563pt too wide) in paragraph at lines 44--44
  []
 
 
-ignored: Infinite glue shrinkage found in box being split [19
+ignored: Infinite glue shrinkage found in box being split [11
 
-])) (./appendix/appendix-b-misclassified-repos.tex [20]
+])) (./appendix/appendix-b-misclassified-repos.tex [12]
 Chapter B.
-<resources/images/uncleaned-merge-rate-decile-title-humans.png, id=498, 888.921pt x 348.3414pt>
+<resources/images/uncleaned-merge-rate-decile-title-humans.png, id=354, 888.921pt x 348.3414pt>
 File: resources/images/uncleaned-merge-rate-decile-title-humans.png Graphic file (type png)
 <use resources/images/uncleaned-merge-rate-decile-title-humans.png>
-Package pdftex.def Info: resources/images/uncleaned-merge-rate-decile-title-humans.png  used on input line 20.
+Package pdftex.def Info: resources/images/uncleaned-merge-rate-decile-title-humans.png  used on input line 17.
 (pdftex.def)             Requested size: 328.82707pt x 128.85771pt.
-<resources/images/uncleaned-merge-rate-decile-title-bots.png, id=499, 888.921pt x 341.8371pt>
+<resources/images/uncleaned-merge-rate-decile-title-bots.png, id=355, 888.921pt x 341.8371pt>
 File: resources/images/uncleaned-merge-rate-decile-title-bots.png Graphic file (type png)
 <use resources/images/uncleaned-merge-rate-decile-title-bots.png>
-Package pdftex.def Info: resources/images/uncleaned-merge-rate-decile-title-bots.png  used on input line 26.
+Package pdftex.def Info: resources/images/uncleaned-merge-rate-decile-title-bots.png  used on input line 23.
 (pdftex.def)             Requested size: 328.82707pt x 126.45166pt.
-(./resources/tables/title-length-25-to-30-count-merge-rate.tex [21
+[13
 
-] [22 <./resources/images/uncleaned-merge-rate-decile-title-humans.png> <./resources/images/uncleaned-merge-rate-decile-title-bots.png>]
-pdfTeX warning (ext4): destination with the same identifier (name{table.2.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.33 \end{longtable}
-                    ) (./resources/tables/title-27-len-top-10-count.tex
-pdfTeX warning (ext4): destination with the same identifier (name{table.2.2}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.37 \end{longtable}
-                    ) (./resources/tables/title-27-repo-names-top-10.tex) [23] (./resources/tables/top-active-repos-merge-rate.tex) (./resources/tables/sus_file_extract.tex
-Overfull \hbox (1.97243pt too wide) in paragraph at lines 28--29
-[]|\T1/cmr/m/n/9 feature/direct- 
- []
-
-[24]) (./resources/tables/repos_to_filter.tex
+ <./resources/images/uncleaned-merge-rate-decile-title-humans.png>] (./resources/tables/title-length-25-to-30-count-merge-rate.tex) (./resources/tables/title-27-len-top-10-count.tex) (./resources/tables/title-27-repo-names-top-10.tex [14 <./resources/images/uncleaned-merge-rate-decile-title-bots.png>]) (./resources/tables/top-active-repos-merge-rate.tex) [15] (./resources/tables/repos_to_filter.tex
 Overfull \hbox (6.57974pt too wide) in paragraph at lines 9--9
 []|\T1/cmr/bx/n/9 n_authors|  
  []
@@ -1081,78 +961,197 @@ Overfull \hbox (20.50078pt too wide) in alignment at lines 24--45
  [] [] [] [] [] [] 
  []
 
+) [16] (./resources/tables/sus_file_extract.tex
+Overfull \hbox (1.97243pt too wide) in paragraph at lines 28--29
+[]|\T1/cmr/m/n/9 feature/direct- 
+ []
 
-ignored: Infinite glue shrinkage found in box being split [25]) [26]) (./appendix/appendix-c-time-to-close.tex [27]
+)) (./appendix/appendix-c-eda.tex
+Overfull \hbox (60.1997pt too wide) in paragraph at lines 71--1
+\T1/cmr/m/n/10.95 fer-ent repos-i-to-ries: \T1/cmtt/m/n/10.95 WSG23/yosai_intel_dashboard_fresh\T1/cmr/m/n/10.95 , \T1/cmtt/m/n/10.95 BP-H/superNova_2177\T1/cmr/m/n/10.95 , \T1/cmtt/m/n/10.95 ClubBoss/Poker_Analyzer\T1/cmr/m/n/10.95 ,
+ []
+
+[17]
 Chapter C.
-<resources/images/open_vs_close_humans.png, id=562, 740.0448pt x 338.9463pt>
+<resources/images/pr_creation_timeline.png, id=404, 746.5491pt x 338.9463pt>
+File: resources/images/pr_creation_timeline.png Graphic file (type png)
+<use resources/images/pr_creation_timeline.png>
+Package pdftex.def Info: resources/images/pr_creation_timeline.png  used on input line 16.
+(pdftex.def)             Requested size: 328.82707pt x 149.29199pt.
+[18
+
+ <./resources/images/pr_creation_timeline.png>]
+<resources/images/pr_created_weekday_humans.png, id=421, 908.4339pt x 325.215pt>
+File: resources/images/pr_created_weekday_humans.png Graphic file (type png)
+<use resources/images/pr_created_weekday_humans.png>
+Package pdftex.def Info: resources/images/pr_created_weekday_humans.png  used on input line 34.
+(pdftex.def)             Requested size: 328.82707pt x 117.71745pt.
+<resources/images/pr_created_weekday_bots.png, id=424, 908.4339pt x 325.215pt>
+File: resources/images/pr_created_weekday_bots.png Graphic file (type png)
+<use resources/images/pr_created_weekday_bots.png>
+Package pdftex.def Info: resources/images/pr_created_weekday_bots.png  used on input line 40.
+(pdftex.def)             Requested size: 328.82707pt x 117.71745pt.
+<resources/images/open_vs_close_humans.png, id=429, 740.0448pt x 338.9463pt>
 File: resources/images/open_vs_close_humans.png Graphic file (type png)
 <use resources/images/open_vs_close_humans.png>
-Package pdftex.def Info: resources/images/open_vs_close_humans.png  used on input line 13.
+Package pdftex.def Info: resources/images/open_vs_close_humans.png  used on input line 50.
 (pdftex.def)             Requested size: 328.82707pt x 150.60565pt.
-<resources/images/open_vs_close_bots.png, id=563, 746.5491pt x 338.9463pt>
+<resources/images/open_vs_close_bots.png, id=430, 746.5491pt x 338.9463pt>
 File: resources/images/open_vs_close_bots.png Graphic file (type png)
 <use resources/images/open_vs_close_bots.png>
-Package pdftex.def Info: resources/images/open_vs_close_bots.png  used on input line 19.
+Package pdftex.def Info: resources/images/open_vs_close_bots.png  used on input line 56.
 (pdftex.def)             Requested size: 328.82707pt x 149.29199pt.
-[28
-
- <./resources/images/open_vs_close_humans.png>]
-<resources/images/lifetime_merge_rate_humans.png, id=573, 955.4094pt x 341.1144pt>
+ [19 <./resources/images/pr_created_weekday_humans.png> <./resources/images/pr_created_weekday_bots.png>] [20 <./resources/images/open_vs_close_humans.png> <./resources/images/open_vs_close_bots.png>]
+<resources/images/lifetime_merge_rate_humans.png, id=447, 955.4094pt x 341.1144pt>
 File: resources/images/lifetime_merge_rate_humans.png Graphic file (type png)
 <use resources/images/lifetime_merge_rate_humans.png>
-Package pdftex.def Info: resources/images/lifetime_merge_rate_humans.png  used on input line 33.
+Package pdftex.def Info: resources/images/lifetime_merge_rate_humans.png  used on input line 68.
 (pdftex.def)             Requested size: 328.82707pt x 117.3983pt.
-<resources/images/lifetime_merge_rate_bots.png, id=574, 955.4094pt x 341.1144pt>
+<resources/images/lifetime_merge_rate_bots.png, id=448, 955.4094pt x 341.1144pt>
 File: resources/images/lifetime_merge_rate_bots.png Graphic file (type png)
 <use resources/images/lifetime_merge_rate_bots.png>
-Package pdftex.def Info: resources/images/lifetime_merge_rate_bots.png  used on input line 39.
+Package pdftex.def Info: resources/images/lifetime_merge_rate_bots.png  used on input line 74.
 (pdftex.def)             Requested size: 328.82707pt x 117.3983pt.
- [29 <./resources/images/open_vs_close_bots.png> <./resources/images/lifetime_merge_rate_humans.png>]
-<resources/images/kaplan-meier-timeline.png, id=590, 891.8118pt x 341.1144pt>
+<resources/images/kaplan-meier-timeline.png, id=456, 891.8118pt x 341.1144pt>
 File: resources/images/kaplan-meier-timeline.png Graphic file (type png)
 <use resources/images/kaplan-meier-timeline.png>
-Package pdftex.def Info: resources/images/kaplan-meier-timeline.png  used on input line 53.
+Package pdftex.def Info: resources/images/kaplan-meier-timeline.png  used on input line 85.
 (pdftex.def)             Requested size: 328.82707pt x 125.77832pt.
-) (./appendix/appendix-d-supplementary-figures.tex [30 <./resources/images/lifetime_merge_rate_bots.png> <./resources/images/kaplan-meier-timeline.png>]
-Chapter D.
-<resources/images/numeric-features-ecdf-humans.png, id=602, 1451.9043pt x 675.7245pt>
-File: resources/images/numeric-features-ecdf-humans.png Graphic file (type png)
-<use resources/images/numeric-features-ecdf-humans.png>
-Package pdftex.def Info: resources/images/numeric-features-ecdf-humans.png  used on input line 11.
-(pdftex.def)             Requested size: 469.75502pt x 218.62834pt.
-<resources/images/numeric-features-ecdf-bots.png, id=605, 1451.9043pt x 675.7245pt>
-File: resources/images/numeric-features-ecdf-bots.png Graphic file (type png)
-<use resources/images/numeric-features-ecdf-bots.png>
-Package pdftex.def Info: resources/images/numeric-features-ecdf-bots.png  used on input line 17.
-(pdftex.def)             Requested size: 469.75502pt x 218.62834pt.
-<resources/images/languages-distribution-humans-1.png, id=608, 949.6278pt x 338.9463pt>
+<resources/images/author-role-distributions.png, id=460, 945.2916pt x 359.9046pt>
+File: resources/images/author-role-distributions.png Graphic file (type png)
+<use resources/images/author-role-distributions.png>
+Package pdftex.def Info: resources/images/author-role-distributions.png  used on input line 96.
+(pdftex.def)             Requested size: 328.82707pt x 125.19417pt.
+ [21 <./resources/images/lifetime_merge_rate_humans.png> <./resources/images/lifetime_merge_rate_bots.png>]
+<resources/images/role-merge-distribution-humans.png, id=473, 955.4094pt x 338.9463pt>
+File: resources/images/role-merge-distribution-humans.png Graphic file (type png)
+<use resources/images/role-merge-distribution-humans.png>
+Package pdftex.def Info: resources/images/role-merge-distribution-humans.png  used on input line 109.
+(pdftex.def)             Requested size: 328.82707pt x 116.65215pt.
+<resources/images/role-merge-distribution-bots.png, id=474, 955.4094pt x 338.9463pt>
+File: resources/images/role-merge-distribution-bots.png Graphic file (type png)
+<use resources/images/role-merge-distribution-bots.png>
+Package pdftex.def Info: resources/images/role-merge-distribution-bots.png  used on input line 115.
+(pdftex.def)             Requested size: 328.82707pt x 116.65215pt.
+ [22 <./resources/images/kaplan-meier-timeline.png> <./resources/images/author-role-distributions.png> <./resources/images/role-merge-distribution-humans.png>]
+<resources/images/languages-distribution-humans-1.png, id=487, 949.6278pt x 338.9463pt>
 File: resources/images/languages-distribution-humans-1.png Graphic file (type png)
 <use resources/images/languages-distribution-humans-1.png>
-Package pdftex.def Info: resources/images/languages-distribution-humans-1.png  used on input line 28.
+Package pdftex.def Info: resources/images/languages-distribution-humans-1.png  used on input line 131.
 (pdftex.def)             Requested size: 328.82707pt x 117.36586pt.
-<resources/images/languages-distribution-bots-1.png, id=609, 919.9971pt x 338.9463pt>
+<resources/images/languages-distribution-bots-1.png, id=488, 919.9971pt x 338.9463pt>
 File: resources/images/languages-distribution-bots-1.png Graphic file (type png)
 <use resources/images/languages-distribution-bots-1.png>
-Package pdftex.def Info: resources/images/languages-distribution-bots-1.png  used on input line 34.
+Package pdftex.def Info: resources/images/languages-distribution-bots-1.png  used on input line 137.
 (pdftex.def)             Requested size: 328.82707pt x 121.14651pt.
-) [31
-
- <./resources/images/numeric-features-ecdf-humans.png>] [32 <./resources/images/numeric-features-ecdf-bots.png> <./resources/images/languages-distribution-humans-1.png> <./resources/images/languages-distribution-bots-1.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 452--452
+ [23 <./resources/images/role-merge-distribution-bots.png> <./resources/images/languages-distribution-humans-1.png> <./resources/images/languages-distribution-bots-1.png>]
+<resources/images/languages-merge-rate-humans.png, id=497, 935.1738pt x 338.9463pt>
+File: resources/images/languages-merge-rate-humans.png Graphic file (type png)
+<use resources/images/languages-merge-rate-humans.png>
+Package pdftex.def Info: resources/images/languages-merge-rate-humans.png  used on input line 155.
+(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
+<resources/images/languages-merge-rate-bots.png, id=498, 935.1738pt x 338.9463pt>
+File: resources/images/languages-merge-rate-bots.png Graphic file (type png)
+<use resources/images/languages-merge-rate-bots.png>
+Package pdftex.def Info: resources/images/languages-merge-rate-bots.png  used on input line 161.
+(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
+ [24 <./resources/images/languages-merge-rate-humans.png> <./resources/images/languages-merge-rate-bots.png>] (./resources/tables/languages_coverage.tex
+pdfTeX warning (ext4): destination with the same identifier (name{table.3.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.31 \end{longtable}
+                    )
+<resources/images/repo-feats-merge-humans.png, id=511, 1173.6648pt x 483.4863pt>
+File: resources/images/repo-feats-merge-humans.png Graphic file (type png)
+<use resources/images/repo-feats-merge-humans.png>
+Package pdftex.def Info: resources/images/repo-feats-merge-humans.png  used on input line 177.
+(pdftex.def)             Requested size: 469.75502pt x 193.50912pt.
+<resources/images/repo-feats-merge-bots.png, id=512, 1173.6648pt x 483.4863pt>
+File: resources/images/repo-feats-merge-bots.png Graphic file (type png)
+<use resources/images/repo-feats-merge-bots.png>
+Package pdftex.def Info: resources/images/repo-feats-merge-bots.png  used on input line 183.
+(pdftex.def)             Requested size: 469.75502pt x 193.50912pt.
+ [25 <./resources/images/repo-feats-merge-humans.png>]
+<resources/images/branch-distribution-humans-2.png, id=532, 929.3922pt x 338.9463pt>
+File: resources/images/branch-distribution-humans-2.png Graphic file (type png)
+<use resources/images/branch-distribution-humans-2.png>
+Package pdftex.def Info: resources/images/branch-distribution-humans-2.png  used on input line 216.
+(pdftex.def)             Requested size: 328.82707pt x 119.92078pt.
+<resources/images/branch-distribution-bots-2.png, id=533, 929.3922pt x 338.9463pt>
+File: resources/images/branch-distribution-bots-2.png Graphic file (type png)
+<use resources/images/branch-distribution-bots-2.png>
+Package pdftex.def Info: resources/images/branch-distribution-bots-2.png  used on input line 222.
+(pdftex.def)             Requested size: 328.82707pt x 119.92078pt.
+ [26 <./resources/images/repo-feats-merge-bots.png>]
+<resources/images/branch-merge-h.png, id=539, 938.7873pt x 338.9463pt>
+File: resources/images/branch-merge-h.png Graphic file (type png)
+<use resources/images/branch-merge-h.png>
+Package pdftex.def Info: resources/images/branch-merge-h.png  used on input line 234.
+(pdftex.def)             Requested size: 328.82707pt x 118.7209pt.
+<resources/images/branch-merge-b.png, id=540, 938.7873pt x 338.9463pt>
+File: resources/images/branch-merge-b.png Graphic file (type png)
+<use resources/images/branch-merge-b.png>
+Package pdftex.def Info: resources/images/branch-merge-b.png  used on input line 240.
+(pdftex.def)             Requested size: 328.82707pt x 118.7209pt.
+ [27 <./resources/images/branch-distribution-humans-2.png> <./resources/images/branch-distribution-bots-2.png> <./resources/images/branch-merge-h.png>] (./resources/tables/binary-fatures.tex) [28 <./resources/images/branch-merge-b.png>]
+<resources/images/prefix-humans-2.png, id=572, 901.9296pt x 338.9463pt>
+File: resources/images/prefix-humans-2.png Graphic file (type png)
+<use resources/images/prefix-humans-2.png>
+Package pdftex.def Info: resources/images/prefix-humans-2.png  used on input line 274.
+(pdftex.def)             Requested size: 328.82707pt x 123.57214pt.
+<resources/images/prefix-bots-2.png, id=573, 906.2658pt x 338.9463pt>
+File: resources/images/prefix-bots-2.png Graphic file (type png)
+<use resources/images/prefix-bots-2.png>
+Package pdftex.def Info: resources/images/prefix-bots-2.png  used on input line 280.
+(pdftex.def)             Requested size: 328.82707pt x 122.98254pt.
+ [29 <./resources/images/prefix-humans-2.png> <./resources/images/prefix-bots-2.png>]
+<resources/images/prefix-merge-h.png, id=584, 935.1738pt x 338.9463pt>
+File: resources/images/prefix-merge-h.png Graphic file (type png)
+<use resources/images/prefix-merge-h.png>
+Package pdftex.def Info: resources/images/prefix-merge-h.png  used on input line 290.
+(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
+<resources/images/prefix-merge-b.png, id=585, 935.1738pt x 338.9463pt>
+File: resources/images/prefix-merge-b.png Graphic file (type png)
+<use resources/images/prefix-merge-b.png>
+Package pdftex.def Info: resources/images/prefix-merge-b.png  used on input line 296.
+(pdftex.def)             Requested size: 328.82707pt x 119.1812pt.
+<resources/images/numeric-features-ecdf-humans.png, id=589, 1451.9043pt x 675.7245pt>
+File: resources/images/numeric-features-ecdf-humans.png Graphic file (type png)
+<use resources/images/numeric-features-ecdf-humans.png>
+Package pdftex.def Info: resources/images/numeric-features-ecdf-humans.png  used on input line 312.
+(pdftex.def)             Requested size: 469.75502pt x 218.62834pt.
+<resources/images/numeric-features-ecdf-bots.png, id=592, 1451.9043pt x 675.7245pt>
+File: resources/images/numeric-features-ecdf-bots.png Graphic file (type png)
+<use resources/images/numeric-features-ecdf-bots.png>
+Package pdftex.def Info: resources/images/numeric-features-ecdf-bots.png  used on input line 318.
+(pdftex.def)             Requested size: 469.75502pt x 218.62834pt.
+<resources/images/numeric-features-rate-humans.png, id=597, 1449.0135pt x 688.0104pt>
+File: resources/images/numeric-features-rate-humans.png Graphic file (type png)
+<use resources/images/numeric-features-rate-humans.png>
+Package pdftex.def Info: resources/images/numeric-features-rate-humans.png  used on input line 330.
+(pdftex.def)             Requested size: 469.75502pt x 223.04433pt.
+ [30 <./resources/images/prefix-merge-h.png> <./resources/images/prefix-merge-b.png>] [31 <./resources/images/numeric-features-ecdf-humans.png> <./resources/images/numeric-features-ecdf-bots.png>]
+<resources/images/numeric-features-rate-bots.png, id=619, 1449.0135pt x 688.0104pt>
+File: resources/images/numeric-features-rate-bots.png Graphic file (type png)
+<use resources/images/numeric-features-rate-bots.png>
+Package pdftex.def Info: resources/images/numeric-features-rate-bots.png  used on input line 349.
+(pdftex.def)             Requested size: 469.75502pt x 223.04433pt.
+) [32 <./resources/images/numeric-features-rate-humans.png>] [33 <./resources/images/numeric-features-rate-bots.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 222--222
 []|[]\T1/cmr/bx/n/10.95 Google Big-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 452--452
+Underfull \hbox (badness 10000) in paragraph at lines 222--222
 []|[]\T1/cmr/bx/n/10.95 canary de-ploy-
  []
 
 
-ignored: Infinite glue shrinkage found in box being split [33
+ignored: Infinite glue shrinkage found in box being split [34
 
 
 
-] [34] (./document.bbl
+] [35] (./document.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 14--17
 []\T1/cmr/m/n/10.95 GitHub.  Github archive.  URL []$https : / / console . cloud . google . com / bigquery ? project =
  []
@@ -1167,7 +1166,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 34--37
 \T1/cmr/m/n/10.95 a-lyz-ing de-vel-op-ment dy-nam-ics, 2023.  URL []$https : / / carleton . scholaris . ca / items /
  []
 
-) [35
+) [36
 
 
 
@@ -1177,21 +1176,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `document.out' has not changed.
-(rerunfilecheck)             Checksum: E62ADEC2BBE374D8BBB254706238A596;2130.
+(rerunfilecheck)             Checksum: B6FBE63949EBB207C6D98F192CE6E442;2213.
  ) 
 Here is how much of TeX's memory you used:
- 28982 strings out of 469515
- 547056 string characters out of 5470806
- 1168254 words of memory out of 5000000
- 57058 multiletter control sequences out of 15000+600000
- 642122 words of font info for 73 fonts, out of 8000000 for 9000
+ 29134 strings out of 469515
+ 549010 string characters out of 5470806
+ 1168966 words of memory out of 5000000
+ 57203 multiletter control sequences out of 15000+600000
+ 638724 words of font info for 68 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 96i,10n,104p,2586b,994s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on document.pdf (42 pages, 1923353 bytes).
+ 96i,10n,104p,2586b,998s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on document.pdf (43 pages, 1844391 bytes).
 PDF statistics:
- 776 PDF objects out of 1000 (max. 8388607)
- 617 compressed objects within 7 object streams
- 152 named destinations out of 1000 (max. 500000)
- 278 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 770 PDF objects out of 1000 (max. 8388607)
+ 618 compressed objects within 7 object streams
+ 164 named destinations out of 1000 (max. 500000)
+ 286 words of extra memory for PDF output out of 10000 (max. 10000000)
 
