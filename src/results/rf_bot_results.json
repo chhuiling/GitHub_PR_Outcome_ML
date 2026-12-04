@@ -1,0 +1,156 @@
+{
+  "model": "RandomForest",
+  "dataset": "human",
+  "best_params": {
+    "numTrees": 100,
+    "maxDepth": 12,
+    "featureSubsetStrategy": "onethird",
+    "minInstancesPerNode": 10
+  },
+  "val_metrics": {
+    "ROC_AUC": 0.6017,
+    "PR_AUC": 0.5321,
+    "Accuracy": 0.5749,
+    "Weighted_F1": 0.5632,
+    "F1_Class1": 0.4579,
+    "Precision_Class1": 0.5416,
+    "Recall_Class1": 0.3966
+  },
+  "test_metrics": {
+    "ROC_AUC": 0.6045,
+    "PR_AUC": 0.5355,
+    "Accuracy": 0.5767,
+    "Weighted_F1": 0.565,
+    "F1_Class1": 0.4595,
+    "Precision_Class1": 0.5445,
+    "Recall_Class1": 0.3975
+  },
+  "feature_importances": [
+    {
+      "Feature": "body_length",
+      "Importance": 0.2988027568513067,
+      "Importance_Pct": 29.88,
+      "Cumulative_Pct": 29.88
+    },
+    {
+      "Feature": "author_role_idx",
+      "Importance": 0.12147305975551433,
+      "Importance_Pct": 12.15,
+      "Cumulative_Pct": 42.03
+    },
+    {
+      "Feature": "repo_open_issues",
+      "Importance": 0.09233924929116079,
+      "Importance_Pct": 9.23,
+      "Cumulative_Pct": 51.26
+    },
+    {
+      "Feature": "created_hour",
+      "Importance": 0.06004289661661034,
+      "Importance_Pct": 6.0,
+      "Cumulative_Pct": 57.26
+    },
+    {
+      "Feature": "repo_size_kb",
+      "Importance": 0.055270546402016583,
+      "Importance_Pct": 5.53,
+      "Cumulative_Pct": 62.79
+    },
+    {
+      "Feature": "created_weekday",
+      "Importance": 0.05110239211849573,
+      "Importance_Pct": 5.11,
+      "Cumulative_Pct": 67.9
+    },
+    {
+      "Feature": "lang_idx",
+      "Importance": 0.0429836365393978,
+      "Importance_Pct": 4.3,
+      "Cumulative_Pct": 72.2
+    },
+    {
+      "Feature": "changed_files",
+      "Importance": 0.0327743423715445,
+      "Importance_Pct": 3.28,
+      "Cumulative_Pct": 75.48
+    },
+    {
+      "Feature": "title_length",
+      "Importance": 0.031584492340496005,
+      "Importance_Pct": 3.16,
+      "Cumulative_Pct": 78.64
+    },
+    {
+      "Feature": "additions",
+      "Importance": 0.030964066282959446,
+      "Importance_Pct": 3.1,
+      "Cumulative_Pct": 81.74
+    },
+    {
+      "Feature": "repo_stars",
+      "Importance": 0.02814016283744443,
+      "Importance_Pct": 2.81,
+      "Cumulative_Pct": 84.55
+    },
+    {
+      "Feature": "repo_forks",
+      "Importance": 0.027159723340259817,
+      "Importance_Pct": 2.72,
+      "Cumulative_Pct": 87.27
+    },
+    {
+      "Feature": "is_cross_fork",
+      "Importance": 0.025739932182572266,
+      "Importance_Pct": 2.57,
+      "Cumulative_Pct": 89.84
+    },
+    {
+      "Feature": "branch_idx",
+      "Importance": 0.020339427537369278,
+      "Importance_Pct": 2.03,
+      "Cumulative_Pct": 91.87
+    },
+    {
+      "Feature": "is_draft",
+      "Importance": 0.019751733696365795,
+      "Importance_Pct": 1.98,
+      "Cumulative_Pct": 93.85
+    },
+    {
+      "Feature": "maintainer_can_modify",
+      "Importance": 0.01928694633718266,
+      "Importance_Pct": 1.93,
+      "Cumulative_Pct": 95.78
+    },
+    {
+      "Feature": "deletions",
+      "Importance": 0.018956376978920598,
+      "Importance_Pct": 1.9,
+      "Cumulative_Pct": 97.68
+    },
+    {
+      "Feature": "commits",
+      "Importance": 0.011905356249632789,
+      "Importance_Pct": 1.19,
+      "Cumulative_Pct": 98.87
+    },
+    {
+      "Feature": "prefix_type_idx",
+      "Importance": 0.010501593450100495,
+      "Importance_Pct": 1.05,
+      "Cumulative_Pct": 99.92
+    },
+    {
+      "Feature": "prefix_deps",
+      "Importance": 0.000846858503610725,
+      "Importance_Pct": 0.08,
+      "Cumulative_Pct": 100.0
+    },
+    {
+      "Feature": "is_author_admin",
+      "Importance": 3.445031703912998e-05,
+      "Importance_Pct": 0.0,
+      "Cumulative_Pct": 100.0
+    }
+  ]
+}
