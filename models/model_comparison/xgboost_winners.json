@@ -1,0 +1,23 @@
+{
+  "model": "XGBoost",
+  "selection_metric": "mean stratified CV AUC-PR",
+  "overall_winner": {
+    "dataset": "full",
+    "configuration": "regularized_depth5_l1",
+    "score_auc_pr": 0.6207988595310019,
+    "humans_auc_pr": 0.5953754168268752,
+    "bots_auc_pr": 0.6462223022351284,
+    "matches_best_humans": false,
+    "matches_best_bots": true
+  },
+  "best_humans": {
+    "dataset": "full",
+    "configuration": "balanced_depth5",
+    "score_auc_pr": 0.5953827568209128
+  },
+  "best_bots": {
+    "dataset": "full",
+    "configuration": "regularized_depth5_l1",
+    "score_auc_pr": 0.6462223022351284
+  }
+}

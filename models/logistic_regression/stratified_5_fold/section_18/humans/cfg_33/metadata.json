@@ -1,0 +1,25 @@
+{
+  "model": "Logistic Regression (PyTorch)",
+  "dataset": "section_18",
+  "population": "humans",
+  "configuration": "cfg_33",
+  "configuration_label": "reg=0.1|en=1.0|it=50|th=0.45",
+  "hyperparameters": {
+    "regParam": 0.1,
+    "elasticNetParam": 1.0,
+    "maxIter": 50,
+    "threshold": 0.45
+  },
+  "roles": [
+    "Honorable mention for humans"
+  ],
+  "input_dim": 62,
+  "test_metrics": {
+    "auc_pr": 0.47006923011601476,
+    "auc_roc": 0.5124248600658458,
+    "accuracy": 0.4526970380947994,
+    "precision": 0.4526970380947994,
+    "recall": 1.0,
+    "f1": 0.623250445514101
+  }
+}

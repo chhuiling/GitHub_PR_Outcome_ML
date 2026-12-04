@@ -1,0 +1,28 @@
+{
+  "model": "Logistic Regression (PyTorch)",
+  "dataset": "full",
+  "population": "bots",
+  "configuration": "cfg_05",
+  "configuration_label": "reg=0.01|en=0.0|it=50|th=0.45",
+  "hyperparameters": {
+    "regParam": 0.01,
+    "elasticNetParam": 0.0,
+    "maxIter": 50,
+    "threshold": 0.45
+  },
+  "roles": [
+    "General winner",
+    "Honorable mention for humans",
+    "Honorable mention for bots"
+  ],
+  "input_dim": 79,
+  "test_metrics": {
+    "auc_pr": 0.4586786318089968,
+    "auc_roc": 0.7142533595797486,
+    "accuracy": 0.6744920943862488,
+    "precision": 0.467311835552573,
+    "recall": 0.47392363349810157,
+    "f1": 0.4705945119240277,
+    "degenerate": 0.0
+  }
+}
