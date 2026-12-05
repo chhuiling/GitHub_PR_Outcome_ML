@@ -184,19 +184,46 @@
             \item Stratified with the repository of the \gls{pr}, since many of them contains similar patters within a repository. Spliting them would highly produce data leakage.
         \end{itemize}
 
+    
+    \section{Data Preparation}
+        Our objective is to train a tree-based model, while also testing on a linear based model (\gls{lr}).
+
+        Although some tree-based models can injest string categorical features, our benchmarks \gls{dt} and \gls{rf} can not, so we decided to map all of them to float using Pyspark's String Indexer
+
 
 \chapter{Models}
     Given the binary classification task, we decided to opt for these models:
     \begin{itemize}
         \item \gls{lr}: Acts as a quick benchmark to check on the lineality of the problem.
-        \item \gls{dt}: Mainly to explore which features are the most relevant, and if some of them should be removed.
-        \item \gls{rf}:
-        \item \gls{xgb}:
+        \item \gls{dt}: To have a visual understanding of the underalying logic of how tree models predict on our data.
+        \item \gls{rf}: Mainly to explore which features are the most relevant, and if some of them should be removed.
+        \item \gls{xgb}: 
     \end{itemize}
     
+
     \section{Logistic Regression}
+
+
     \section{Decision Tree}
+    A \gls{dt} predicts the outcome by learning a hierarchy of simple if-else rules from the features. We used a simple grid of parameters to get a quick test with a total of 48 hyperparameter combinations of depths, impurity metrics, instances per node and the maximum number of bins.
+    Table~\ref{tab:dt_tuning} shows the 10 best combinations and the results from the Test set of the Bot dataset.
+
+    \input{resources/tables/dt-hyperparameter-bot.tex}
+
+    From all the tested combinations, we selected the hyperparameters with the best results and predicted the -- set. For the Bot dataset, we obtained a \gls{rocauc} of -- and a F1 of --.
+    \ref{fig:decision_tree_bot} shows the tree obtained from this model.
+    \input{resources/trees/decision-tree-bots.tex}
+
+    For the Human dataaset, the same process was implemented. The best model obtained a \gls{rocauc} of -- and F1 of --. And we also painted its tree:
+    \input{resources/trees/decision-tree-humans.tex}
+    
+    \gls{dt} are strong models for classification, but it has a high variance and greedy local optimization (explain these in glossary), \gls{rf} can solve this issue. 
+    
+
     \section{Random Forest}
+    \gls{rf} is based on \gls{dt}, it builds many trees on random subsets and combines their results for an averaged result. This way it redachieves a reduced overfitting and a better generalization.
+
+
     \section{XGBoost}
 
 \chapter{Evaluation and Results}

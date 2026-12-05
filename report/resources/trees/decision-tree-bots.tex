@@ -1,0 +1,56 @@
+% Ensure you have these in your document preamble:
+% \usepackage{forest}
+% \usetikzlibrary{arrows.meta}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{forest}
+  for tree={
+    font={\sffamily\small},
+    draw=black!60,
+    rounded corners=3pt,
+    align=center,
+    inner sep=5pt,
+    edge={->, >=Stealth, draw=black!60, semithick},
+    l sep+=10pt,
+    s sep+=8pt,
+    if n children=0{
+      tier=terminus
+    }{
+      fill=gray!10
+    }
+  },
+  % Helper styles for branch labels and leaf outcomes
+  yes/.style={edge label={node[midway, left, font={\sffamily\scriptsize}, xshift=-2pt]{True}}},
+  no/.style={edge label={node[midway, right, font={\sffamily\scriptsize}, xshift=2pt]{False}}},
+  merged/.style={fill=green!15, draw=green!50!black},
+  notmerged/.style={fill=red!12, draw=red!50!black}, % <-- Added missing comma here
+  % --- TREE STRUCTURE ---
+  [{\texttt{is\_cross\_fork} $\le 0.5$}
+    [{\texttt{author\_role\_idx}\\$\in \{0, 2, 3, 4\}$}, yes % <-- Braced text to protect commas
+      [{\texttt{repo\_size\_kb}\\$\le 2{,}077{,}418.5$}, yes
+        [Not Merged (0), notmerged, yes]
+        [{\texttt{author\_role\_idx}\\$\in \{0\}$}, no
+          [Not Merged (0), notmerged, yes]
+          [Merged (1), merged, no]
+        ]
+      ]
+      [Not Merged (0), notmerged, no]
+    ]
+    [{\texttt{title\_length}\\$\le 70.5$}, no
+      [Merged (1), merged, yes]
+      [{\texttt{additions}\\$\le 1.5$}, no
+        [Not Merged (0), notmerged, yes]
+        [{\texttt{additions}\\$\le 1{,}335.0$}, no
+          [Merged (1), merged, yes]
+          [Not Merged (0), notmerged, no]
+        ]
+      ]
+    ]
+  ]
+\end{forest}%
+}
+\caption{Learned decision tree structure (depth 4, 15 nodes) Bot.}
+\label{fig:decision_tree_bot}
+\end{figure}
