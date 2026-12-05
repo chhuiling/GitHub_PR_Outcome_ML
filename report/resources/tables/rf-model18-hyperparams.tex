@@ -1,0 +1,30 @@
+{
+\renewcommand{\arraystretch}{0.7}
+\footnotesize
+\singlespacing
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.8cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedleft\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.0cm} }
+\caption{RF Best Hyperparameters for 18 Features} \label{tab:rf_best_params_sec18} \\
+\toprule
+\textbf{Dataset} & \textbf{estimators} & \textbf{max depth} & \textbf{max features} & \textbf{min samples leaf} & \textbf{class weight} \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{c}{{\tablename} \thetable{} -- Continued from previous page} \\
+\toprule
+\textbf{Dataset} & \textbf{estimators} & \textbf{max depth} & \textbf{max features} & \textbf{min samples leaf} & \textbf{class weight} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{6}{r}{{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Bot & 100 & 16 & 0.3333 & 10 & \texttt{None} \\
+Human & 100 & 16 & 0.3333 & 10 & \texttt{balanced\_subsample} \\
+
+\end{longtable}
+}

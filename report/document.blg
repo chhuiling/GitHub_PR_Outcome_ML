@@ -20,7 +20,7 @@ Warning--entry type for "title-prefix" isn't style-file defined
 Warning--empty year in data
 You've used 7 entries,
             2773 wiz_defined-function locations,
-            623 strings with 5948 characters,
+            623 strings with 5931 characters,
 and the built_in function-call counts, 2441 in all, are:
 = -- 203
 > -- 128
