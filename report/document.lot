@@ -2,27 +2,38 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Dataset Splits and Merge Outcomes by Population}}{7}{table.3.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Hyperparameter Tuning Results for Decision Tree Classifier}}{8}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces DT Evaluation Metrics Across Validation and Test Sets (Bot)}}{9}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces DT Evaluation Metrics Across Validation and Test Sets (Human)}}{10}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Feature Importances (Bot)}}{11}{table.4.4}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Feature Importances (Human)}}{11}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces RF Evaluation Across Feature Subsets (Bot)}}{12}{table.4.6}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces RF Evaluation Metrics Across Feature Subsets (Human)}}{13}{table.4.7}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces RF Best Hyperparameters for 18 Features}}{13}{table.4.8}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Hyperparameter Tuning Results for Decision Tree Classifier}}{9}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Feature Importances (Bot)}}{11}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Feature Importances (Human)}}{11}{table.4.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Logistic Regression Evaluation Across Feature Subsets (Bot)}}{13}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Logistic Regression Evaluation Across Feature Subsets (Human)}}{13}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Logistic Regression Best Hyperparameters for Full Dataset}}{14}{table.5.3}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces DT Evaluation Metrics Across Validation and Test Sets (Bot)}}{14}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces DT Evaluation Metrics Across Validation and Test Sets (Human)}}{14}{table.5.5}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces RF Evaluation Across Feature Subsets (Bot)}}{15}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces RF Evaluation Metrics Across Feature Subsets (Human)}}{15}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces RF Best Hyperparameters for 18 Features}}{15}{table.5.8}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces XGBoost Evaluation Metrics (Bot)}}{16}{table.5.9}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces XGBoost Evaluation Metrics (Human)}}{16}{table.5.10}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces XGBoost Best Hyperparameters}}{16}{table.5.11}%
+\contentsline {table}{\numberline {5.12}{\ignorespaces Best configuration of each model on the test set. W. F1 is the weighted F1 at the 0.5 threshold; Opt. F1 is the F1 of the merged class at the threshold tuned on validation. Bold marks the best value of each column.}}{17}{table.caption.25}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Github Actions Dataset Overview}}{19}{table.1.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Github Actions Dataset Overview}}{16}{table.1.1}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Title Length Count (Between 25 and 30) and its Merge Rate}}{22}{table.2.1}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Title Length Counts at 27}}{22}{table.2.2}%
+\contentsline {table}{\numberline {B.3}{\ignorespaces Repo Name and its number of PRs (Filtered by length of title 27), top 10}}{23}{table.2.3}%
+\contentsline {table}{\numberline {B.4}{\ignorespaces Top 20 Most Active Repositories and Merge Rate (Humans)}}{23}{table.2.4}%
+\contentsline {table}{\numberline {B.5}{\ignorespaces Repository Statistics (Filtered by +400 \gls {pr} and <=3 authors)}}{24}{table.2.5}%
+\contentsline {table}{\numberline {B.6}{\ignorespaces Data from 'flagged as probably automated' repositories}}{25}{table.2.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Title Length Count (Between 25 and 30) and its Merge Rate}}{19}{table.2.1}%
-\contentsline {table}{\numberline {B.2}{\ignorespaces Title Length Counts at 27}}{19}{table.2.2}%
-\contentsline {table}{\numberline {B.3}{\ignorespaces Repo Name and its number of PRs (Filtered by length of title 27), top 10}}{20}{table.2.3}%
-\contentsline {table}{\numberline {B.4}{\ignorespaces Top 20 Most Active Repositories and Merge Rate (Humans)}}{20}{table.2.4}%
-\contentsline {table}{\numberline {B.5}{\ignorespaces Repository Statistics (Filtered by +400 \gls {pr} and <=3 authors)}}{21}{table.2.5}%
-\contentsline {table}{\numberline {B.6}{\ignorespaces Data from 'flagged as probably automated' repositories}}{22}{table.2.6}%
+\contentsline {table}{\numberline {C.1}{\ignorespaces Top Programming Language Coverage and Minimum \gls {pr} Thresholds by Author Type}}{33}{table.3.1}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Merge Rate by Binary \gls {pr} Flags and Author Type}}{36}{table.3.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {C.1}{\ignorespaces Top Programming Language Coverage and Minimum \gls {pr} Thresholds by Author Type}}{30}{table.3.1}%
-\contentsline {table}{\numberline {C.2}{\ignorespaces Merge Rate by Binary \gls {pr} Flags and Author Type}}{33}{table.3.2}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces Logistic Regression Hyperparameter Grid and Fixed Parameters}}{42}{table.4.1}%
+\contentsline {table}{\numberline {D.2}{\ignorespaces Decision Tree Hyperparameter Grid}}{42}{table.4.2}%
+\contentsline {table}{\numberline {D.3}{\ignorespaces Random Forest Hyperparameter Grid and Fixed Parameters}}{42}{table.4.3}%
+\contentsline {table}{\numberline {D.4}{\ignorespaces XGBoost Hyperparameter Grid and Fixed Parameters}}{43}{table.4.4}%

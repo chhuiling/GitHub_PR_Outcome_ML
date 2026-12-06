@@ -1,0 +1,379 @@
+\documentclass[11pt]{report}
+\usepackage{upennstyle} 
+
+%-------------------------------------------
+% Citation and bibliography commands.
+\usepackage[nonamebreak,round]{natbib}
+\bibliographystyle{plainnat}
+
+% Load resources
+%-------------------------------------------
+\input{resources/abbreviations.tex}
+\input{resources/abstract.tex}
+\input{resources/glossary.tex}
+
+%-------------------------------------------
+% Review notes added during the Data Understanding review.
+% Every note is a \review[TYPE]{...} call; set \showreviewfalse to hide all of them in the PDF.
+\usepackage{xcolor}
+\newif\ifshowreview
+\showreviewtrue
+\newcommand{\review}[2][CHECK]{%
+  \ifshowreview
+    \par\vspace{0.5em}\noindent{\color{red!70!black}\small\textbf{[#1]}~#2}\par\vspace{0.5em}%
+  \fi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% VARIABLES %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% TITLE PAGE
+%-------------------------------------------
+\title{GitHub Archive: \\PR Outcomes Classification}
+\author{Alejandro Reoyo, Huiling Chen, Oscar Jia}
+\date{18 December 2026, 11:59 PM}
+\module{Big Data: Achieving Scale}
+\dept{BSc (Hons) in Computing (Data Analytics and Big Data)}
+\institution{Dublin Business School}
+\principaladvisor{Nitya Govindaraju}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% START DOC %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\maketitle
+\setcounter{page}{2}
+
+%%%% ABSTRACT PAGES
+%-------------------------------------------
+\makeabstract
+
+%%%% TABLE OF CONTENTS
+%-------------------------------------------
+\tableofcontents
+
+%%%% LIST OF ABBREVIATIONS, TABLES AND ILLUSTRATIONS
+%-------------------------------------------
+\clearpage \phantomsection \addcontentsline{toc}{chapter}{LIST OF TABLES} \begin{singlespacing} \listoftables \end{singlespacing}
+\clearpage \phantomsection \addcontentsline{toc}{chapter}{LIST OF ILLUSTRATIONS} \begin{singlespacing} \listoffigures \end{singlespacing}
+\makelistofabbreviations
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% MAIN TEXT %%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{mainf}
+\chapter{Introduction}
+
+    \section{Motivation and Objective}
+        GitHub is the largest platform for collaborative software development, and the \gls{pr} is the mechanism through which most changes reach a codebase. 
+        Whether a \gls{pr} is merged is decided by maintainers and repository owners after reviewing the content. 
+        At the same time, an increasing amount of \gls{pr} activity is being automated. 
+        Dependency-update tools, continuous-integration workflows and AI coding agents now open large numbers of \gls{pr}s without a person writing them. 
+        Because these automated \gls{pr}s follow different workflows and review habits, we would not assume that what predicts a merge for a human contributor also applies to a bot. \citep{pr-issue-comments}
+
+        This project uses the GitHub Archive, which records every public GitHub event, and we queried it through Google BigQuery. \citep{data}
+        Our extract contains 2 millions \gls{pr}s opened between 15 of July and 1 August 2025.
+
+        The objective is a binary classification task: to predict, from properties known when a \gls{pr} is opened, whether the \gls{pr} will be merged within 30 days. 
+        We treat human and bot \gls{pr}s as two separate datasets. 
+        This lets us compare how merge outcomes and their features differ between the two, and avoids letting the more predictable behaviour of automated workflows dominate a single combined model.
+
+        Predicting \gls{pr} outcomes has been studied before. 
+        \cite{joshi}, published a master’s thesis at Carleton University, he used GitHub data to model \gls{pr} acceptance, and we use it as our main reference point. 
+        Our work differs in three ways: it uses more recent data, it compares bots and humans explicitly, the data origin and the models.
+        His data is sourced from the work \cite{pr-decisions-zhang}. This dataset was composed of 96 features from 11230 software projects.
+        The model strategy he used is \gls{rl}, while we use supervised models with class weights.
+
+        This report has three objectives:
+
+        \begin{itemize}
+            \item Build a dataset through a Google BigQuery query, define the target variable, and separate human and bot activity.
+            \item Identify which \gls{pr}, repository and author characteristics are associated with merging, and how this differs between humans and bots.
+            \item Train and compare several classifiers (decision trees, XGBoost, ...) on each dataset.
+        \end{itemize}
+
+    \section{Thesis Organization}
+        The report is organised as follows. Section 2 describes the data and the main insights, Section 3 presents the decisions behind the data preparation and split percentages, 
+        Section 4 explains the modelling approach, Section 5 reports and discusses the results, and Section 6 concludes.
+
+    
+\chapter{Data Collection and Understanding} \label{ch:data-collection}
+    \section{General Overview}
+        At the current date, December 2 of 2026, the GitHub Archive dataset contains 5761 daily tables spanning from February 12 of 2011. 
+        It holds a total amount of +32TB of data, and contains a full snapshot of the content of more than 11 billion open source GitHub events like stars, \gls{pr}s, pushes, issues and comments. 
+        That is, on average, 2 million events per day, with recent years increasing to around 4 to 6 million daily events. \citep{data}
+
+        We selected a group of features, which could be divided into 6 categories: timestamps, author, repository, text-derived, \gls{pr} size and flags.
+        The full list of the 26 features with their description, as well as the features to be removed can be found at Appendix~\ref{app:overview}
+        
+        After a quick analysis, we came into realization that \texttt{pull\_request.user.type} only marks an account as a Bot when it belongs to a GitHub App,
+        so automation that runs under an ordinary user account is labelled \texttt{User}.
+
+        Appendix~\ref{app:misclassified} shows in detail how this affects our dataset. 
+        In short, the title lengths of the Humans dataset revealed a large group of identical titles, and a deeper look showed that they came from automated test (\glslink{canary}{canary}) 
+        repositories of companies such as \gls{aws} and Google that were labelled as \texttt{User}.
+        We decided to move all the automated repositories to the Bots dataset, the criteria and decision reasoning can all be found at the appendix.
+
+        After this redistribution, the Human dataset will have a total amount of 1085451 samples, while the Bot dataset will be composed by 914549 samples.
+
+
+    \section{Data Understanding}
+        As seen in figure~\ref{fig:target-distribution-1}, both datasets share a similar shape, most of the outcomes sits on either merged or unclosed after 30 days. 
+        For this project, we will merge the 'unclosed after 30 days' and the non-merged '0'. The merge outcome can be seen at figure~\ref{fig:target-distribution-2}.
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.7\textwidth]{resources/images/target_distribution_1.png}
+            \caption{Target distribution.}
+            \label{fig:target-distribution-1}
+        \end{figure}
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.7\textwidth]{resources/images/target_distribution_2.png}
+            \caption{Target distribution (merged).}
+            \label{fig:target-distribution-2}
+        \end{figure}
+
+        There is a heavier \glslink{classimbalance}{imbalance} in the Bot dataset (ratio ~2.3 to 1) compared to the Human (ratio ~1.2 to 1). 
+        Given that the minority class still has around 280000 samples it should be enough data to model without having to resample. 
+        Furthermore, in this case \gls{oversampling} may bloat training time and memory, and on the other hand, \gls{undersampling} throws away more than 300000 real examples.
+
+        In conclusion, we will keep untouched the dataset samples and weighting \glspl{classweight} during the training phase. 
+
+        We conducted an extensive exploratory data analysis of all of the features from our datasets, comparing their relation with the target label, 
+        as well as the difference on behaviour of the Human dataset vs Bot dataset. The general insights are provided in the following list, 
+        and the full results can be seen on Appendix~\ref{app:eda}.
+
+        \begin{itemize}
+            \item About a quarter of PRs close within a minute, and about half (49\% of Humans, 55\% of Bots) are still open after 30 days.
+            \item Size features are weak for Humans (merge rate mostly 40--50\%) but strong for Bots: one-commit PRs merge about 24\% versus 55\% for two or more.
+            \item The strongest repository feature is open issues for Humans (about 62\% merged with none, 36\% at 100) and repository size for Bots (about 15\% for small repositories, 50\% for the largest).
+            \item Language barely matters for Humans (45--50\%, unknown about 30\%) but spreads Bots from about 5\% (HTML) to above 45\% (Rust, C++).
+            \item Drafts merge less in both datasets, but cross-fork PRs merge less for Humans (38\% vs 47\%) and far more for Bots (58\% vs 19\%), which supports modelling them separately.
+            \item Humans with author role \texttt{NONE} merge about 20 points less than other roles; Bot PRs by repository owners merge under 10\%.
+            \item About 84\% of titles have no conventional prefix, and weekend PRs are rarer but merge more often (Humans about 52\% vs 44\%).
+        \end{itemize}
+
+        Many Bot patterns look tied to specific tools or repositories, so models are evaluated on repository-grouped splits.
+
+
+\chapter{Data Preparation and Split}
+    As seen in chapter~\ref{ch:data-collection}, some features have too many different categorical values and can not be used as it is, 
+    others should be removed since they do no contain any significant value for the model. We will list all the changes made on the data.
+
+    \begin{itemize}
+        \item Languages: Reduced the number of categories from 390 (Human) and 286 (Bot) to 30.
+        \item Branches: Reduced the number of categories from 36439 (Human) and 9368 (Bot) to 8.
+        \item Prefix: Reduced the number of categories from 19557 (Human) and 1442 (Bot) to 13.
+        \item Added \texttt{prefix\_deps} as a 1-0 flag to determine whether a prefix includes the signature 'deps' from dependency update tools.
+        \item Added 2 features originated from creation time: \texttt{created\_weekday} and \texttt{created\_hour}.
+        \item Removed \texttt{repo\_name}, \texttt{title}, \texttt{author\_login}, \texttt{author\_type}, \texttt{closed\_time} and \texttt{lifetime}.
+    \end{itemize}
+
+    \section{Data Split Strategy}
+        Given the amount of samples, aproximately 1 million rows per dataset, we opted for the following split strategy: 
+        \begin{itemize}
+            \item Train: engloves 80\% of the data, and will be used to train the model.
+            \item Val: contains 10\% of the data, will be used for hyperparameter tunning.
+            \item Test: the remaining 10\% that will be used to validate the models with an unseen share of samples.
+        \end{itemize}
+
+        We decided not to increase the amount of testing/validation data to the usual 70-15-15 or 60-20-20 splits, since tree models are usually data-hungry when learning deep interactions, 
+        on top of that, 10\% of the dataset already holds about 100000 samples, 
+        which gives a good estimate of the metrics with a margin of error around 0.3 percentage points for a 95\% confidence interval.
+
+        The table~\ref{tab:dataset_splits} shows the exact amount of samples in total and per category per each set.
+        \input{resources/tables/splits_samples.tex}
+
+        The data split process was realized following two rules:
+        \begin{itemize}
+            \item Stratified with the target label, so the ratio of each class is mantained.
+            \item Grouped by repository, since many of them contains similar patters within a repository. Spliting them would highly produce data leakage.
+        \end{itemize}
+
+    
+    \section{Data Preparation}
+        Our objective is to train a tree-based model, while also testing on a linear based model (\gls{lr}).
+
+        Although some tree-based models can injest string categorical features, our benchmarks \gls{dt} and \gls{rf} can not, 
+        so we decided to map all of them to float using Pyspark's String Indexer. Then, the data for \gls{lr} added two more steps, 
+        regularization of the numeric features using first log1p and then Standard Scaler, and One Hot Encoding for the categorical.
+
+
+\chapter{Models}
+    We train four classifiers, separately on the Human and the Bot datasets, with the same split. 
+    For features, firstly, we trained them with all of them, and then experimented with feature selection to see if there would be any difference by removing the less contributing ones.
+    \begin{itemize}
+        \item \gls{lr}: To check how linear the problem is, if the tree models do not clearly beat it, their extra complexity is not justified.
+        \item \gls{dt}: To have a visual understanding of the underalying logic of how tree models predict on our data, and explore which features are relevant and whether some can be removed.
+        \item \gls{rf}: Averaging tree results for a steadier feature importances, so we use it to rank features for the feature selection experiment.
+        \item \gls{xgb}: It is the expected top performer and sets the upper reference for the other models.
+    \end{itemize}
+    
+
+    \section{Logistic Regression}
+        It is a fast, interpretable linear baseline. The choosen hyperparameter grid is as follows:
+
+        \begin{itemize}
+            \item Max iterations (maximum number of optimization steps): 50, 100
+            \item Regularization parameter (strength of penalty term): 0.0, 0.0001, 0.001, 0.01, 0.03
+            \item Elastic Net parameter (mixing ratio between L2 Ridge at 0.0 and L1 Lasso at 1.0): 0.0, 0.5, 1.0
+            \item Class weight: none, balanced
+        \end{itemize}
+
+        For class weight, 'balanced' is calculated through the sum of negatives divided by the sum of positives, passed as \texttt{pos\_weight} to the binary cross-entropy with logits loss.
+
+        Other fixed parameters are:
+        \begin{itemize}
+            \item Optimizer: L-BFGS
+            \item Learning rate: 1.0
+            \item Line search function: strong\_wolfe
+            \item Gradient tolerance: $1 \times 10^{-7}$
+            \item Parameter change tolerance: $1 \times 10^{-9}$
+        \end{itemize}
+
+        Instead of using standard mini-batch gradient descent, we opted for the L-BFGS optimizer with a strong Wolfe line search, this allows a faster result using GPU.
+        Combining L1 and L2 penalties via Elastic Net regularization controls feature weights and prevents overfitting.
+        Table~\ref{tab:lr-results-bot} and \ref{tab:lr-results-human} show the metrics obtained for each set.
+
+        \input{resources/tables/lr-results.tex}
+        \input{resources/tables/lr-hyperparameters.tex}
+
+        In conclusion, the Bot dataset achieved its best result using the full set of features (21), with a test \gls{prauc} of 0.4587 and weighted F1 of 0.6753.
+        The Human dataset also achieved its best score with the entire list of features (21), with a test \gls{prauc} of 0.5068 and weighted F1 of 0.5504.
+
+    \section{Decision Tree}
+        A \gls{dt} predicts the outcome by learning a hierarchy of simple if-else rules from the features. 
+        We used a simple grid of parameters to get a quick test with a total of 48 hyperparameter combinations of depths, impurity metrics, instances per node and the maximum number of bins.
+        Table~\ref{tab:dt_tuning} shows the 10 best combinations and the results from the Test set of the Bot dataset.
+
+        \input{resources/tables/dt-hyperparameter-bot.tex}
+
+        From all the tested combinations, we selected the hyperparameters with the best results and predicted the Test set. 
+        For the Bot dataset, we obtained a \gls{prauc} of 0.46 and a weigthed F1 of 0.54.
+        Although all metrics can be seen at table~\ref{tab:dt-results-bot}.
+
+        \input{resources/tables/dt-results-bot.tex}
+
+        \ref{fig:decision_tree_bot} shows the tree obtained from this model.
+
+        \input{resources/trees/decision-tree-bots.tex}
+
+        For the Human dataaset, the same process was implemented. The best model obtained a Test \gls{prauc} of 0.46 and F1 of 0.55. And we also painted its tree:
+
+        \input{resources/tables/dt-results-human.tex}
+        \input{resources/trees/decision-tree-humans.tex}
+        
+        \gls{dt} are strong models for classification, but it has a high variance and greedy local optimization (explain these in glossary), \gls{rf} can solve this issue. 
+        
+
+    \section{Random Forest}
+        \gls{rf} is based on \gls{dt}, it builds many trees on random subsets and combines their results for an averaged result. 
+        This way it redachieves a reduced overfitting and a better generalization.
+
+        Using the full dataset, we first trained a baseline model, from where we extracted a list of the most important features shown in table~\ref{tab:feat_imp_1} and \ref{tab:feat_imp_2}
+
+        \input{resources/tables/feature-importance.tex}
+
+        We divided again both datasets to include their own most important features with different numbers of total included features. 
+        We tested again with 10, 13, 15 and 18, to see if there would be any improvement after removing the less contributing features.
+
+        Regarding hyperparameters, we implemented the following grid:
+        \begin{itemize}
+            \item Number of estimators (number of trees): 50, 100
+            \item Max depth (of each tree): 16, 24, none
+            \item Max features (to randomly ignore some features so that the strongest do not dominate): sqrt, 0.3333
+            \item Minimum samples leaf (minimum samples required to sit in a final node): 1, 3, 5, 10
+            \item Class weight (importance of classes): none, balanced subsample 
+        \end{itemize}
+
+        For the threshold, we implemented a function to calculate the probability cutoff that maximizes class 1 F1 on the validation set using this formula:
+        $$
+        \tau^* = \arg\max_{\tau \in \mathcal{T}} F_1(\tau) = \arg\max_{\tau \in \mathcal{T}} \left( \frac{2 \cdot P(\tau) \cdot R(\tau)}{P(\tau) + R(\tau)} \right)
+        $$
+        Where $\tau^*$ is the optimal probability threshold returned by the function, $\mathcal{T}$ is the set of candidate thresholds from the precision-recall curve, 
+        and $P(\tau)$ and $R(\tau)$ are the precision and recall at threshold $\tau$, with $F_1(\tau) = 0$ when $P(\tau) + R(\tau) = 0$.
+
+        Table ~\ref{tab:rf-results-bot} and \ref{tab:rf-result-human} show the obtained results for each division. Both datasets, 
+        Bot and Human obtained the best results using almost all of the features (18). 
+        Table ~\ref{tab:rf_best_params_sec18} displays the hyperparameters that helped the model obtain those results for each model.
+
+        \input{resources/tables/rf-results.tex}
+        \input{resources/tables/rf-model18-hyperparams.tex}
+
+        In conclusion, after removing 3 features, both datasets obtained minimal better results. The bot dataset, improved the \gls{prauc} by just 0.0027. 
+        The major difference can be seen in the class balance, 
+        using the full data, the model had an agressive bias towards class 1 with a recall of 0.8468 while class 0 at 0.5366. 
+        After reducing it, the recall on class 1 reduced, while the precision slightly improved, achieving a better weighted F1 score.
+        This was achieved by not using sckitlearn's class weight parameter (set to none) but lowering the threshold value using the formula explained previously.
+
+        The Human dataset, on the other hand, its beast score was achieved using class balancing with a higher threshold of 0.3313 (compared to Bot's 0.2550), but the improvement is even smaller.
+
+    \section{XGBoost}
+        Out of all the models we tested, \gls{xgb} has the strongest accuracy on tabular data, since each tree corrects the errors of the previous ones.
+
+        Similar to \gls{rf}, we tested with different sections of features (10, 13, 15, 18 and full). The implementation of threshold calculation stays the same.
+
+        The hyperparameter grid is as follows:
+        \begin{itemize}
+            \item Max depth: 4, 6, 8
+            \item Learning rate (step-size shrinkage to each tree's predictions): 0.05, 0.1
+            \item Colsample Bytree (fraction of features randomly sampled): 0.7, 1.0
+            \item Min child weight (minimum sum of instance weights needed in a child node to allow split): 10, 50
+            \item Class weight: none, 'balanced'
+        \end{itemize}
+
+        For class weight, 'balanced' is calculated through the sum of negatives divided by the sum of positives.
+
+        Other fixed parameters are:
+        \begin{itemize}
+            \item Number of estimators: 500
+            \item Subsample: 0.8
+            \item Tree method (algorithm): hist (required by running on GPU)
+            \item Early stopping: 30
+        \end{itemize}
+
+        Instead of arbitrary choosing a number of trees, we opted for an early stopping approach with a high number of estimators, 
+        this way the model automatically stops once there is no improvement in 30 consecutive rounds.
+        By sampling 80\% of the training data per round, introduces stochastic gradient boosting, which reduces variance and speeds up training. 
+        Table~\ref{tab:xgb-result-b} and \ref{tab:xgb-result-h} show the metrics obtained for each set.
+
+        \input{resources/tables/xgb-results.tex}
+        \input{resources/tables/xgb-hyperparameters.tex}
+
+        In conclusion, Bot dataset achieved its best result using the same amount of features as for the \gls{rf}, with a \gls{prauc} of 0.5194 and weighted F1 of 0.6927, both only around ~0.05 better than \gls{rf}.
+        The human dataset, on the other hand achieved its best score with the entire list of features, with an \gls{prauc} of 0.538 and weighted F1 of 0.5524. Around ~0.01 better than \gls{rf}.
+
+\chapter{Evaluation and Results}
+
+\chapter{Conclusion and Future Work}
+
+\end{mainf}
+
+
+%-------------------------------------------
+
+%%%%% APPENDICES %%%%%
+%-------------------------------------------
+
+\begin{append}
+\input{appendix/appendix-a-data-overview.tex}
+\input{appendix/appendix-b-misclassified-repos.tex}
+\input{appendix/appendix-c-eda.tex}
+\end{append}
+
+
+
+\makeglossaryofterms
+
+%-------------------------------------------
+%%%%% BIBLIOGRAPHY %%%%%
+%-------------------------------------------
+\begin{bibliof}
+\bibliography{bibliography}
+\end{bibliof}
+%-------------------------------------------
+\end{document}

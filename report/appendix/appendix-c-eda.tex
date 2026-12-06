@@ -42,8 +42,9 @@ The following sections showcase a more detailed understanding of each feature an
         \label{fig:pr-creation-weekday-b}
     \end{figure}
 
-    The following figures display the ratio of opened and closed \gls{pr}s of each day. Although the opening volumes are more irregular in the Bot dataset, 
-    the closing volumes maintain a similar shape, most of the \gls{pr}s are closed immediately or soon after its creation, having significantly less closed during the following days.
+    The following figures display the counts of opened and closed \gls{pr}s of each day. Although the opening volumes are more irregular in the Bot dataset, 
+    the closing volumes maintain a similar shape, most of the closed \gls{pr}s are closed immediately or soon after its creation, having significantly less closed during the following days.
+
 
     \begin{figure}[htbp]
         \centering
@@ -58,10 +59,14 @@ The following sections showcase a more detailed understanding of each feature an
         \label{fig:open-vs-close-b}
     \end{figure}
 
-    The \gls{pr} lifetime indicates the period of time from its creation, until its closed (a maintainer accepts or declines it)
-    Although the \texttt{lifetime} behaves similarly, its most of the times closed immediately, the merging rate depending on its life is noticeably different. 
-    Having that Human \gls{pr}s have a high merge rate among closed \gls{pr}s with little decline when the lifetime reaches approximately one week, 
+    The \gls{pr} \gls{lifetime} indicates the period of time from its creation, until its closed (a maintainer accepts or declines it)
+    Although the \texttt{lifetime} behaves similarly, it is closed immediately most of the times, the merging rate depending on its life is noticeably different. 
+    Human \gls{pr}s have a high merge rate among closed \gls{pr}s with little decline when the lifetime reaches approximately one week, 
     while Bot have a much more irregular pattern depending on how much time the \gls{pr} lives.
+
+
+    Humans about 80\% merged for most lifetimes, falling after about a week; Bots between about 20\% and 85\%. 
+    Lifetime is not available at creation, so it will not be a model feature.
 
     \begin{figure}[htbp]
         \centering
@@ -100,7 +105,7 @@ The following sections showcase a more detailed understanding of each feature an
 
     The figures~\ref{fig:role-merge-distribution-h} and \ref{fig:role-merge-distribution-b} display the merge rate from the \gls{pr}s based on the role of its creator. 
     This feature does not seem to affect the Human dataset as much as in the Bot, being fairly balanced through all the labels, except the 'None' role, 
-    where the merge rate is around 28\%, aproximately -20 percentage points difference from the other categories. 
+    where the merge rate is around 28\%, approximately -20 percentage points difference from the other categories. 
     On the other hand, in the Bot dataset, the rates differ significantly by role. Having 'Member' as the most merged 
     (although it might be due to the low sample volume, only at 26, only 13 successfully merged already positions it at 50\%) and 'Owner' is surprisingly low with less than 10\% merge rate.
 
@@ -121,7 +126,7 @@ The following sections showcase a more detailed understanding of each feature an
 
 \section{Repository and \gls{pr} Flags}
     This section is dedicated for the repository itself and some specific \gls{pr} features at the time of its creation. 
-    This includes things like the repository's main language, the number of stars, forks, open issues, size in kb, if is a draft or not and if is a cross fork or not as well as the branch 
+    This includes things like the repository's main language, the number of \glspl{star}, \glspl{fork}, \glspl{openissue}, size in kb, if is a \glslink{draftpr}{draft} or not and if is a \gls{crossfork} or not as well as the \gls{branch} 
     where the \gls{pr} asks to be merged. 
     
     Figures~\ref{fig:languages-distribution-humans} and ~\ref{fig:languages-distribution-bots} show the distribution of the main language of the repository.
@@ -227,8 +232,6 @@ The following sections showcase a more detailed understanding of each feature an
     Comparing the merge rate for each branch, all of the branches from the Human dataset merge on rates between 40\% and 50\%, except \texttt{master}, 
     it is quite noticeable since one could easily suppose \texttt{main} and \texttt{master} to behave similarly, just like on the Bot dataset. 
 
-    On this second dataset, it is even more remarkable the branch \texttt{feature}, with a low merging rate of about 10\%.
-
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.7\textwidth]{resources/images/branch-merge-h.png}
@@ -333,7 +336,7 @@ The following sections showcase a more detailed understanding of each feature an
     \end{figure}
 
     In the Bot dataset, merge rates range from about 5\% to 55\%. 
-    One-commit \gls{pr}s merge at about 24\% and \gls{pr}s with 2+ commits at about 55\%. The same applies for files, 1 file about 22\%, 4+ files about 50-55\%. 
+    One-commit \gls{pr}s merge at about 24\% and \gls{pr}s with 2+ \glspl{commit} at about 55\%. The same applies for files, 1 file about 22\%, 4+ files about 50-55\%. 
     
     Another interesting insight, is that in the \gls{ecdf} curves for \texttt{additions} and \texttt{deletions}, both have a very similar shape, where they overlap on small \gls{pr}s, 
     but the unmerged ones have a \glslink{heavytail}{heavier tail}, meaning that these tend to have more extreme values (around 10000) than merged ones.

@@ -5,41 +5,42 @@
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Target distribution (merged).}}{4}{figure.caption.13}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Learned decision tree structure (depth 4, 15 nodes) Bot.}}{9}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Learned decision tree structure (depth 4, 15 nodes) Bot.}}{10}{figure.caption.20}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Learned decision tree structure (depth 4, 11 nodes) Human.}}{10}{figure.caption.21}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {B.1}{\ignorespaces Overall Merge Rate vs Title Length Decile (Humans).}}{18}{figure.caption.28}%
-\contentsline {figure}{\numberline {B.2}{\ignorespaces Overall Merge Rate vs Title Length Decile (Bots).}}{19}{figure.caption.29}%
+\contentsline {figure}{\numberline {B.1}{\ignorespaces Overall Merge Rate vs Title Length Decile (Humans).}}{21}{figure.caption.29}%
+\contentsline {figure}{\numberline {B.2}{\ignorespaces Overall Merge Rate vs Title Length Decile (Bots).}}{22}{figure.caption.30}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {C.1}{\ignorespaces \gls {pr} creation timeline.}}{23}{figure.caption.33}%
-\contentsline {figure}{\numberline {C.2}{\ignorespaces \gls {pr} creation per weekday (Humans).}}{24}{figure.caption.34}%
-\contentsline {figure}{\numberline {C.3}{\ignorespaces \gls {pr} creation per weekday (Bots)}}{24}{figure.caption.35}%
-\contentsline {figure}{\numberline {C.4}{\ignorespaces Open vs close ratio timeline (Humans).}}{25}{figure.caption.36}%
-\contentsline {figure}{\numberline {C.5}{\ignorespaces Open vs close ratio timeline (Bots)}}{25}{figure.caption.37}%
-\contentsline {figure}{\numberline {C.6}{\ignorespaces Lifetime and merge rate (Humans).}}{26}{figure.caption.38}%
-\contentsline {figure}{\numberline {C.7}{\ignorespaces Lifetime and merge rate (Bots).}}{26}{figure.caption.39}%
-\contentsline {figure}{\numberline {C.8}{\ignorespaces Kaplan-Meier chart (Time until \gls {pr} closes).}}{27}{figure.caption.40}%
-\contentsline {figure}{\numberline {C.9}{\ignorespaces GitHub Author Roles Distribution.}}{27}{figure.caption.42}%
-\contentsline {figure}{\numberline {C.10}{\ignorespaces Author Roles Merge Rate Distribution (Humans).}}{27}{figure.caption.43}%
-\contentsline {figure}{\numberline {C.11}{\ignorespaces Author Roles Merge Rate Distribution (Bots).}}{28}{figure.caption.44}%
-\contentsline {figure}{\numberline {C.12}{\ignorespaces Languages Distribution (Humans).}}{28}{figure.caption.46}%
-\contentsline {figure}{\numberline {C.13}{\ignorespaces Languages Distribution (Bots).}}{28}{figure.caption.47}%
-\contentsline {figure}{\numberline {C.14}{\ignorespaces Languages Merge Rate (Humans).}}{29}{figure.caption.48}%
-\contentsline {figure}{\numberline {C.15}{\ignorespaces Languages Merge Rate (Bots).}}{29}{figure.caption.49}%
-\contentsline {figure}{\numberline {C.16}{\ignorespaces Repository Numeric Features and Merge Rate (Humans).}}{30}{figure.caption.50}%
-\contentsline {figure}{\numberline {C.17}{\ignorespaces Repository Numeric Features and Merge Rate (Bots).}}{31}{figure.caption.51}%
-\contentsline {figure}{\numberline {C.18}{\ignorespaces Branch Distribution Reduced (Humans).}}{32}{figure.caption.52}%
-\contentsline {figure}{\numberline {C.19}{\ignorespaces Branch Distribution Reduced (Bots).}}{32}{figure.caption.53}%
-\contentsline {figure}{\numberline {C.20}{\ignorespaces Branch Merge Rate (Humans).}}{32}{figure.caption.54}%
-\contentsline {figure}{\numberline {C.21}{\ignorespaces Branch Merge Rate (Bots).}}{33}{figure.caption.55}%
-\contentsline {figure}{\numberline {C.22}{\ignorespaces Title Prefix Distribution Reduced (Humans).}}{34}{figure.caption.57}%
-\contentsline {figure}{\numberline {C.23}{\ignorespaces Title Prefix Distribution Reduced (Bots).}}{34}{figure.caption.58}%
-\contentsline {figure}{\numberline {C.24}{\ignorespaces Title Prefix Merge Rates (Humans).}}{35}{figure.caption.59}%
-\contentsline {figure}{\numberline {C.25}{\ignorespaces Title Prefix Merge Rates (Bots).}}{35}{figure.caption.60}%
-\contentsline {figure}{\numberline {C.26}{\ignorespaces Numeric Features \gls {ecdf} (Humans).}}{36}{figure.caption.62}%
-\contentsline {figure}{\numberline {C.27}{\ignorespaces Numeric Features \gls {ecdf} (Bots).}}{36}{figure.caption.63}%
-\contentsline {figure}{\numberline {C.28}{\ignorespaces Numeric Features Merge Rate (Humans).}}{37}{figure.caption.64}%
-\contentsline {figure}{\numberline {C.29}{\ignorespaces Numeric Features Merge Rate (Bots).}}{38}{figure.caption.65}%
+\contentsline {figure}{\numberline {C.1}{\ignorespaces \gls {pr} creation timeline.}}{26}{figure.caption.34}%
+\contentsline {figure}{\numberline {C.2}{\ignorespaces \gls {pr} creation per weekday (Humans).}}{27}{figure.caption.35}%
+\contentsline {figure}{\numberline {C.3}{\ignorespaces \gls {pr} creation per weekday (Bots)}}{27}{figure.caption.36}%
+\contentsline {figure}{\numberline {C.4}{\ignorespaces Open vs close ratio timeline (Humans).}}{28}{figure.caption.37}%
+\contentsline {figure}{\numberline {C.5}{\ignorespaces Open vs close ratio timeline (Bots)}}{28}{figure.caption.38}%
+\contentsline {figure}{\numberline {C.6}{\ignorespaces Lifetime and merge rate (Humans).}}{29}{figure.caption.39}%
+\contentsline {figure}{\numberline {C.7}{\ignorespaces Lifetime and merge rate (Bots).}}{29}{figure.caption.40}%
+\contentsline {figure}{\numberline {C.8}{\ignorespaces Kaplan-Meier chart (Time until \gls {pr} closes).}}{30}{figure.caption.41}%
+\contentsline {figure}{\numberline {C.9}{\ignorespaces GitHub Author Roles Distribution.}}{30}{figure.caption.43}%
+\contentsline {figure}{\numberline {C.10}{\ignorespaces Author Roles Merge Rate Distribution (Humans).}}{31}{figure.caption.44}%
+\contentsline {figure}{\numberline {C.11}{\ignorespaces Author Roles Merge Rate Distribution (Bots).}}{31}{figure.caption.45}%
+\contentsline {figure}{\numberline {C.12}{\ignorespaces Languages Distribution (Humans).}}{31}{figure.caption.47}%
+\contentsline {figure}{\numberline {C.13}{\ignorespaces Languages Distribution (Bots).}}{32}{figure.caption.48}%
+\contentsline {figure}{\numberline {C.14}{\ignorespaces Languages Merge Rate (Humans).}}{32}{figure.caption.49}%
+\contentsline {figure}{\numberline {C.15}{\ignorespaces Languages Merge Rate (Bots).}}{32}{figure.caption.50}%
+\contentsline {figure}{\numberline {C.16}{\ignorespaces Repository Numeric Features and Merge Rate (Humans).}}{33}{figure.caption.51}%
+\contentsline {figure}{\numberline {C.17}{\ignorespaces Repository Numeric Features and Merge Rate (Bots).}}{34}{figure.caption.52}%
+\contentsline {figure}{\numberline {C.18}{\ignorespaces Branch Distribution Reduced (Humans).}}{35}{figure.caption.53}%
+\contentsline {figure}{\numberline {C.19}{\ignorespaces Branch Distribution Reduced (Bots).}}{35}{figure.caption.54}%
+\contentsline {figure}{\numberline {C.20}{\ignorespaces Branch Merge Rate (Humans).}}{35}{figure.caption.55}%
+\contentsline {figure}{\numberline {C.21}{\ignorespaces Branch Merge Rate (Bots).}}{36}{figure.caption.56}%
+\contentsline {figure}{\numberline {C.22}{\ignorespaces Title Prefix Distribution Reduced (Humans).}}{37}{figure.caption.58}%
+\contentsline {figure}{\numberline {C.23}{\ignorespaces Title Prefix Distribution Reduced (Bots).}}{37}{figure.caption.59}%
+\contentsline {figure}{\numberline {C.24}{\ignorespaces Title Prefix Merge Rates (Humans).}}{38}{figure.caption.60}%
+\contentsline {figure}{\numberline {C.25}{\ignorespaces Title Prefix Merge Rates (Bots).}}{38}{figure.caption.61}%
+\contentsline {figure}{\numberline {C.26}{\ignorespaces Numeric Features \gls {ecdf} (Humans).}}{39}{figure.caption.63}%
+\contentsline {figure}{\numberline {C.27}{\ignorespaces Numeric Features \gls {ecdf} (Bots).}}{39}{figure.caption.64}%
+\contentsline {figure}{\numberline {C.28}{\ignorespaces Numeric Features Merge Rate (Humans).}}{40}{figure.caption.65}%
+\contentsline {figure}{\numberline {C.29}{\ignorespaces Numeric Features Merge Rate (Bots).}}{41}{figure.caption.66}%
+\addvspace {10\p@ }

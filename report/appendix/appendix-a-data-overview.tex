@@ -1,7 +1,7 @@
 \chapter{Dataset Overview}
 \label{app:overview}
 
-The selection includes features like \texttt{closing\_time}, \texttt{lifetime\_in\_minutes} that could incur data leakage, since a null value would outomatically indicate a non-closed,
+The selection includes features like \texttt{closing\_time}, \texttt{lifetime\_in\_minutes} that could incur data leakage, since a null value would automatically indicate a non-closed,
 non-merged outcome and would be used solely for data exploration purposes and be excluded for the models.
 
 Two other features, \texttt{author\_login} and \texttt{repo\_name}, will also be removed for the model since it only contains individual identifiers, 

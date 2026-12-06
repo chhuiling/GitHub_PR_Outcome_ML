@@ -1,9 +1,14 @@
-\begin{thebibliography}{7}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[AWS()]{canaries}
+AWS.
+\newblock Synthetic monitoring (canaries).
+\newblock URL \url{https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html}.
 
 \bibitem[Davidxia(2026)]{maintainer-can-modify}
 Davidxia.
@@ -34,6 +39,11 @@ Chris Parmer.
 {Rinkesh Joshi}.
 \newblock {Reinforcement Learning for GitHub Pull Request Predictions}: Analyzing development dynamics, 2023.
 \newblock URL \url{https://carleton.scholaris.ca/items/716d75dd-bbc0-4847-a010-ff74fa9f3fb0}.
+
+\bibitem[XGBoost()]{xgboost}
+XGBoost.
+\newblock Xgboost documentation.
+\newblock URL \url{https://xgboost.readthedocs.io/en/stable/}.
 
 \bibitem[Zhang et~al.(2023)Zhang, Yu, Gousios, and Rastogi]{pr-decisions-zhang}
 Xunhui Zhang, Yue Yu, Georgios Gousios, and Ayushi Rastogi.

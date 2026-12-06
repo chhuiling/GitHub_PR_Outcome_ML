@@ -13,23 +13,24 @@
 \contentsline {section}{\numberline {3.1}Data Split Strategy}{6}{section.15}%
 \contentsline {section}{\numberline {3.2}Data Preparation}{7}{section.16}%
 \contentsline {chapter}{\numberline {4}Models}{8}{chapter.17}%
-\contentsline {section}{\numberline {4.1}Logistic Regression}{8}{section.18}%
-\contentsline {section}{\numberline {4.2}Decision Tree}{8}{section.19}%
-\contentsline {section}{\numberline {4.3}Random Forest}{10}{section.22}%
-\contentsline {section}{\numberline {4.4}XGBoost}{13}{section.23}%
-\contentsline {chapter}{\numberline {5}Evaluation and Results}{14}{chapter.24}%
-\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{15}{chapter.25}%
+\contentsline {section}{\numberline {4.1}Logistic Regression}{9}{section.18}%
+\contentsline {section}{\numberline {4.2}Decision Tree}{9}{section.19}%
+\contentsline {section}{\numberline {4.3}Random Forest}{11}{section.22}%
+\contentsline {section}{\numberline {4.4}XGBoost}{12}{section.23}%
+\contentsline {chapter}{\numberline {5}Evaluation and Results}{13}{chapter.24}%
+\contentsline {chapter}{\numberline {6}Conclusion and Future Work}{18}{chapter.26}%
 \renewcommand {\cftchappresnum }{APPENDIX }
 \setcounter {tocdepth}{0}
-\contentsline {chapter}{\numberline {A}Dataset Overview}{16}{chapter.26}%
-\contentsline {chapter}{\numberline {B}Misclassified Automated Repositories}{18}{chapter.27}%
-\contentsline {section}{\numberline {B.1}Misclassified Selection Criteria}{21}{section.30}%
-\contentsline {chapter}{\numberline {C}Exploratory Data Analysis}{23}{chapter.31}%
-\contentsline {section}{\numberline {C.1}Timestamp Features}{23}{section.32}%
-\contentsline {section}{\numberline {C.2}Author Features}{26}{section.41}%
-\contentsline {section}{\numberline {C.3}Repository and \gls {pr} Flags}{28}{section.45}%
-\contentsline {section}{\numberline {C.4}Text Derived Features}{34}{section.56}%
-\contentsline {section}{\numberline {C.5}\gls {pr} Size Features}{35}{section.61}%
-\contentsline {chapter}{GLOSSARY OF TERMS}{39}{section*.66}%
-\contentsline {chapter}{BIBLIOGRAPHY}{41}{section*.68}%
+\contentsline {chapter}{\numberline {A}Dataset Overview}{19}{chapter.27}%
+\contentsline {chapter}{\numberline {B}Misclassified Automated Repositories}{21}{chapter.28}%
+\contentsline {section}{\numberline {B.1}Misclassified Selection Criteria}{24}{section.31}%
+\contentsline {chapter}{\numberline {C}Exploratory Data Analysis}{26}{chapter.32}%
+\contentsline {section}{\numberline {C.1}Timestamp Features}{26}{section.33}%
+\contentsline {section}{\numberline {C.2}Author Features}{29}{section.42}%
+\contentsline {section}{\numberline {C.3}Repository and \gls {pr} Flags}{30}{section.46}%
+\contentsline {section}{\numberline {C.4}Text Derived Features}{37}{section.57}%
+\contentsline {section}{\numberline {C.5}\gls {pr} Size Features}{38}{section.62}%
+\contentsline {chapter}{\numberline {D}Hyperparameters}{42}{chapter.67}%
+\contentsline {chapter}{GLOSSARY OF TERMS}{44}{section*.68}%
+\contentsline {chapter}{BIBLIOGRAPHY}{47}{section*.70}%
 \setcounter {tocdepth}{0}

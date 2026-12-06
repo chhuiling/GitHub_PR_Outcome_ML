@@ -43,8 +43,9 @@ To check on the impact of this issue, and to filter out other similar automated 
 
 \input{resources/tables/top-active-repos-merge-rate.tex}
 
-Big tech companies like \gls{aws} or Google maintains dedicated test repositories used by CI/CD pipelines, CloudWatch Synthetics, or GitHub App/webhook integrations to continuously 
-test end-to-end workflows to verify that the integration is healthy.
+Big tech companies like \gls{aws} or Google maintains dedicated test repositories used by \gls{cicd} pipelines, \gls{cloudwatch}, or \gls{githubapp}/\gls{webhook} integrations to continuously 
+test end-to-end workflows to verify that the integration is healthy. \citep{canaries}
+
 
 \section{Misclassified Selection Criteria} \label{ch:criteria}
 
@@ -53,13 +54,14 @@ test end-to-end workflows to verify that the integration is healthy.
 
     \begin{itemize}
         \item Contains any of these keywords: canary, donottouch, integration-test, pullrequestscan, -probe (these will be automatically moved).
-        \item More than 400 \gls{pr}s in 2 weeks time while having less or equal to 3 authors (these will be reviwed manually).
+        \item More than 400 \gls{pr}s in 2 weeks time while having less or equal to 3 authors (these will be reviewed manually).
     \end{itemize}
 
-    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: \Glspl{mergerate} at 0.9-1.0, or at completely 0.0. 
-    The repositories with merge rates between 0-36 and 0.68, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. 
+    As shown in the table~\ref{tab:repos_to_filter}, most of the \gls{pr}s falls in either one of these categories: \Glspl{mergerate} at 90--100\%, or at completely 0\%. 
+    The repositories with merge rates between 0-36\% and 68\%, all have names that suggest to be demos or sandbox repositories, and are probably used on automated tests. 
 
     \input{resources/tables/repos_to_filter.tex}
+
 
     To verify this statement, we compiled a file with the entire list of the repositories that could potentially be used for automation processes, with their name and branch. 
 
@@ -68,5 +70,5 @@ test end-to-end workflows to verify that the integration is healthy.
 
     \input{resources/tables/sus_file_extract.tex}
 
-    The the huge volume of suspected AI-agent activity, we manually moved all the \gls{pr}s from these 5 different repositories: 
+    Due to the huge volume of suspected \gls{ai}-agent activity, we manually moved all the \gls{pr}s from these 5 different repositories: 
     \texttt{WSG23/yosai\_intel\_dashboard\_fresh}, \texttt{BP-H/superNova\_2177}, \texttt{ClubBoss/Poker\_Analyzer}, \texttt{dvaitam/codeforces}, \texttt{mochilang/mochi}.
