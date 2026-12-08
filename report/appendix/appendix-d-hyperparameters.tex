@@ -175,3 +175,7 @@ Tree method & \texttt{hist} & Histogram-based algorithm required for running on 
 
 \end{longtable}
 }
+
+For class weight, 'balanced' is calculated through the sum of negatives divided by the sum of positives.
+
+We sampled 80\% of the training data per round, introduces \glslink{gradientboosting}{stochastic gradient boosting}, which reduces variance and speeds up training. 

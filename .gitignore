@@ -1,4 +1,3 @@
 data/github_repo_actions.parquet
 data/github_repo_actions_old.parquet
 google-keys*
-test.ipynb
