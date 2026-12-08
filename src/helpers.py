@@ -1,14 +1,7 @@
-import gc
-import itertools
 import json
-import os
-import time
-
-import joblib
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
