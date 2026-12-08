@@ -1,3 +1,10 @@
 data/github_repo_actions.parquet
 data/github_repo_actions_old.parquet
 google-keys*
+
+report/latex/
+presentation.*
+
+CA TWO 2026 27.pdf
+
+tests/
