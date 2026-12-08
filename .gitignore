@@ -3,8 +3,10 @@ data/github_repo_actions_old.parquet
 google-keys*
 
 report/latex/
-presentation.*
+report/presentation/
 
 CA TWO 2026 27.pdf
 
 tests/
+
+__pycache__/
